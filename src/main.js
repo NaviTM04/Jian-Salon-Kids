@@ -23,9 +23,6 @@ import { createIcons, ArrowUpRight, ArrowDown, ArrowRight, MessageCircle, X, Plu
 
 const icons = { ArrowUpRight, ArrowDown, ArrowRight, MessageCircle, X, Plus, ChevronLeft, ChevronRight };
 createIcons({ icons, attrs: { 'stroke-width': 1.7 } });
-initGallery();
-initTransformations();
-
 document.querySelectorAll('[data-whatsapp]').forEach((link) => {
   const message = link.dataset.whatsappMessage || (link.dataset.service
     ? `¡Hola, Jian Salon Kids! Quisiera información para reservar ${link.dataset.service} para mi peque. ¿Qué horarios tienen disponibles?`
@@ -35,23 +32,14 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
   link.rel = 'noopener noreferrer';
 });
 
-initHeader();
-initHero();
-initExperience();
-initStylist();
-initPresentation();
-initTour();
-initMoments();
-initBear();
-initPinata();
-initDoors();
-initStore();
-initSocialLinks();
-initClips();
-initShop();
-initReviews();
-initScrollAnimations();
-initWhatsAppWidget();
-initPromo();
+// Cada apartado arranca por separado: si uno falla, los demás y las reservas siguen funcionando.
+[
+  initGallery, initTransformations, initHeader, initHero, initExperience,
+  initStylist, initPresentation, initTour, initMoments, initBear,
+  initPinata, initDoors, initStore, initSocialLinks, initClips,
+  initShop, initReviews, initScrollAnimations, initWhatsAppWidget, initPromo,
+].forEach((init) => {
+  try { init(); } catch (error) { console.error(`No se pudo iniciar ${init.name}`, error); }
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
