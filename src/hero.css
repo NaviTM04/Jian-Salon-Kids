@@ -1,0 +1,61 @@
+/* Portada «Recorte»: la foto ocupa media pantalla y un corte ondulado la separa del texto. */
+.hero {
+  --side: max(56px, (100% - 1280px) / 2);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh - 75px, 1000px);
+  padding: 44px var(--side);
+  overflow: hidden;
+}
+.hero-copy { position: relative; z-index: 1; container-type: inline-size; width: calc(50% - 44px); }
+.hero h1 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: min(13.6cqw, 13svh, 104px);
+  font-weight: 700;
+  letter-spacing: -.036em;
+  line-height: .98;
+}
+.hero h1 > span { display: block; white-space: nowrap; }
+.hero h1 .green-word { color: var(--green); }
+.hero-copy > p { margin: clamp(20px, 3.2svh, 34px) 0 0; max-width: 44ch; color: #5d6055; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(22px, 3.4svh, 36px); }
+.hero-actions .button { min-height: 58px; padding: 16px 24px; border-radius: 12px; font-size: 16px; }
+.hero-actions > .text-link { gap: 8px; font-size: 15px; }
+.hero-actions > .text-link svg { width: 17px; height: 17px; }
+.hero-copy > .hero-facts { color: var(--ink); font-size: 14px; }
+
+.hero-scene { position: absolute; inset: 0 0 0 48%; }
+.hero-photo, .hero-paper { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: url(#hero-cut-wide); }
+.hero-photo { object-fit: cover; object-position: 50% 47%; }
+.hero-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-edge path { display: none; fill: none; stroke: var(--green); stroke-width: 14; vector-effect: non-scaling-stroke; }
+.hero-edge .hero-edge-wide { display: block; }
+.hero-guide path { stroke: var(--green-dark); stroke-width: 3; stroke-dasharray: 11 10; stroke-linecap: round; }
+.hero-scissors { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; visibility: hidden; }
+
+/* El papel solo existe mientras se recorta (clase puesta en index.html). Si algo falla, se quita solo. */
+.hero-paper { display: none; background: #edf3e2; }
+.hero-guide { display: none; }
+.hero-cut .hero-paper, .hero-cut .hero-guide { display: block; animation: hero-paper-failsafe 1ms 4s forwards; }
+.hero-cut .hero-edge:not(.hero-guide) { clip-path: inset(0 0 100% 0); animation: hero-edge-failsafe 1ms 4s forwards; }
+@keyframes hero-paper-failsafe { to { visibility: hidden; } }
+@keyframes hero-edge-failsafe { to { clip-path: inset(-20px); } }
+
+@media (max-width: 1100px) { .hero { --side: 35px; } }
+@media (max-width: 860px) {
+  .hero { display: block; min-height: 0; padding: 34px 0 0; }
+  .hero-copy { width: auto; margin: 0 35px; }
+  .hero h1 { font-size: min(13.6cqw, 92px); }
+  .hero-scene { position: relative; inset: auto; height: min(112vw, 680px); margin-top: 26px; }
+  .hero-photo, .hero-paper { clip-path: url(#hero-cut-narrow); }
+  .hero-photo { object-position: 50% 58%; }
+  .hero-edge .hero-edge-wide { display: none; }
+  .hero-edge .hero-edge-narrow { display: block; }
+  .hero-edge path { stroke-width: 10; }
+  .hero-guide path { stroke-width: 3; }
+  .hero-cut .hero-edge:not(.hero-guide) { clip-path: inset(-20px 100% -20px 0); }
+}
+@media (max-width: 760px) { .hero-copy { margin: 0 20px; } }
+@media (max-width: 380px) { .hero-copy { margin: 0 16px; } }
