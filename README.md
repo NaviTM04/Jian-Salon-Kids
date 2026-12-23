@@ -74,7 +74,7 @@ El script genera WebP, comprueba que se puedan decodificar y después mueve los 
 - Experiencia «Repisa»: `src/experience.css` y `src/experience.js`. La foto va en un espejo de marco verde y cada valor es un juguete SVG en su repisa. Caen al llegar al apartado y se mueven al pasar el cursor; con movimiento reducido quedan quietos.
 - Antes y después «Giro»: `src/transformations.css` y `src/transformations.js`; fotos en `public/antes-despues/`. Las tres fotos van en una silla que gira con botones o arrastrando. El encuadre de cada una está ajustado en `.turn-face:nth-child(n) img`: si cambias una foto, revisa ahí su tamaño y posición. Con movimiento reducido cambia sin girar.
 - Portada «Recorte»: `src/hero.css` y `src/hero.js`. Si no hay intro, una tijera recorta el papel que cubre la foto; tras la intro solo baja por el borde. Con ratón, sigue al cursor. Sin JavaScript o con movimiento reducido, la foto se ve directamente.
-- Intro «Corte»: `src/loader.css` y el bloque inicial de `index.html`. Una tijera corta un flequillo verde y descubre la página en unos 2,7 s. Se muestra cada vez que se carga o recarga la página. Un toque, un clic o una tecla la adelantan. Espera al logo y a la página 1,5 s como máximo. Con movimiento reducido o sin JavaScript no aparece.
+- Intro «Corte»: `src/loader.css` y `public/intro.js`. Una tijera corta un flequillo verde y descubre la página en unos 2,7 s. Se muestra cada vez que se carga o recarga la página. Un toque, un clic o una tecla la adelantan. Espera al logo y a la página 1,5 s como máximo. Con movimiento reducido o sin JavaScript no aparece.
 - Número de WhatsApp: `src/whatsapp.js`. Mensajes de reservas: `src/main.js`; mensajes de consulta de productos: `src/shop.js` e `index.html`.
 - Logo de la cabecera y pie de página: `public/logo.webp`. Icono de la pestaña: `public/favicon.png`.
 - Foto principal del salón: `public/galeria/jian_salon.webp`.
@@ -208,3 +208,11 @@ Los videos con sonido tienen controles nativos, pantalla completa y nunca se rep
 **Importante:** esta versión no incluye un panel de subida. El contenido se gestiona desde estas carpetas y el archivo de configuración; después hay que volver a compilar/publicar. Usa fotos WebP de hasta 1600 px y videos MP4 H.264/AAC. Para videos largos o numerosos conviene usar un servicio de video externo antes de publicarlos.
 
 Publica imágenes y videos de menores únicamente con autorización expresa de sus padres o tutores. No incluyas nombres completos, edades u otros datos personales en títulos o nombres de archivos.
+
+## Seguridad
+
+- **Cabeceras:** `vercel.json` impide mostrar la web dentro de otra página y solo permite código propio. Si añades un servicio externo (mapa, analítica, video incrustado), hay que autorizar su dominio en `Content-Security-Policy`; si no, el navegador lo bloquea.
+- **Sin código dentro de `index.html`:** la política bloquea los `<script>` escritos en la página y los atributos como `onclick`. La introducción está en `public/intro.js`.
+- **Servidor local:** `npm run dev` solo atiende a tu computadora. Para probar en un teléfono de la misma red usa `npm run dev:movil`, solo en una red de confianza, y ciérralo al terminar.
+- **Reservas:** los enlaces de WhatsApp llevan el número escrito en `index.html` para funcionar sin JavaScript. Si cambia, actualiza también `src/whatsapp.js`.
+- **Fotos:** borrar una foto no la quita del historial de Git.
