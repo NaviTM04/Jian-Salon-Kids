@@ -27,116 +27,7 @@
         <circle r="4.5" fill="#faf9f6"/>
       </g></svg>
     </dialog>
-    <script>
-      // Intro «Corte»: sale cada vez que se carga la página.
-      (() => {
-        const root = document.documentElement;
-        const loader = document.getElementById('page-loader');
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (typeof loader.showModal !== 'function' || !loader.animate || reduced) {
-          loader.remove();
-          // Sin intro, la portada hace su propia entrada: la tijera recorta el papel (src/hero.js).
-          if (!reduced && loader.animate) root.classList.add('hero-cut');
-          return;
-        }
-
-        root.classList.add('is-loading');
-        loader.showModal();
-        const W = loader.clientWidth, H = loader.clientHeight;
-        const count = Math.min(28, Math.max(9, Math.round(W / 52)));
-        const width = W / count;
-        const cutY = Math.round(H * .66);
-        const size = Math.min(1.5, Math.max(.95, W / 800));
-        const greens = ['#79c624', '#71ba20', '#81ce2c', '#75c022', '#7dca28'];
-        const hair = document.getElementById('intro-hair');
-        const upper = [], lower = [];
-        function lock(i, top, height, clip) {
-          const el = document.createElement('div');
-          el.className = 'intro-lock';
-          el.style.cssText = `left:${i * width - 1.5}px;width:${width + 3}px;top:${top}px;height:${height}px;--lock:${greens[(i * 3) % 5]};clip-path:polygon(${clip})`;
-          hair.append(el);
-          return el;
-        }
-        for (let i = 0; i < count; i++) {
-          const y = cutY + ((i * 7) % 5 - 2) * 3;
-          const slant = 10 + (i * 11) % 4 * 6;
-          const [left, right] = i % 3 === 1 ? [0, slant] : [slant, 0];
-          const tip = i % 3 === 1 ? 25 : 75;
-          lower.push(lock(i, y - 32, (H - y) * 1.5 + 66, `0 ${28 - left}px,100% ${28 - right}px,100% 78%,${tip}% 100%,0 82%`));
-          upper.push(lock(i, -40, y + 41, `0 0,100% 0,100% calc(100% - ${right}px),0 calc(100% - ${left}px)`));
-        }
-
-        const animations = [];
-        const run = (el, frames, delay, duration, easing = 'linear') => {
-          const animation = el.animate(frames, { delay, duration, easing, fill: 'both' });
-          animations.push(animation);
-          return animation;
-        };
-        const CUT = 720, CUT_TIME = 1050, LIFT = CUT + CUT_TIME + 60, END = LIFT + 830;
-        const smooth = 'cubic-bezier(.7,0,.2,1)', fall = 'cubic-bezier(.55,0,.9,.45)';
-        const brand = loader.querySelector('.intro-brand');
-        const scissors = loader.querySelector('.intro-scissors');
-        let started = false, closed = false, readyTimer;
-
-        // Al quitar is-loading, la portada se prepara bajo el pelo antes de que caiga.
-        const preparePage = () => root.classList.remove('is-loading');
-        function finish() {
-          if (closed) return;
-          closed = true;
-          clearTimeout(readyTimer);
-          preparePage();
-          if (loader.open) loader.close();
-          loader.remove();
-          window.removeEventListener('pagehide', finish);
-          window.dispatchEvent(new Event('jian:intro-end'));
-        }
-        function start() {
-          if (started || closed) return;
-          started = true;
-          clearTimeout(readyTimer);
-          run(brand.children[0], [{ transform: 'scale(.8)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], 60, 480, 'cubic-bezier(.3,1.5,.5,1)');
-          run(brand.children[1], [{ opacity: 0 }, { opacity: 1 }], 380, 300);
-
-          document.getElementById('intro-scissors-size').setAttribute('transform', `scale(${size})`);
-          const from = -110 * size, to = W + 110 * size;
-          scissors.style.visibility = 'visible';
-          run(scissors, [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], CUT, CUT_TIME);
-          loader.querySelectorAll('.intro-blade').forEach((blade, i) => {
-            const sign = i ? 1 : -1;
-            run(blade, Array.from({ length: 12 }, (_, n) => ({ transform: `rotate(${sign * (n % 2 ? 2 : 19)}deg)` })), CUT, CUT_TIME);
-          });
-          lower.forEach((el, i) => {
-            const at = CUT + CUT_TIME * ((i + .8) * width - 40 * size - from) / (to - from);
-            run(el, [{ transform: 'none' }, { transform: `translateY(${H * .75}px) rotate(${((i * 5) % 7 - 3) * 5}deg)` }], at, 520, fall);
-          });
-          upper.forEach((el, i) => {
-            run(el, [{ transform: 'none' }, { transform: `translateY(${-cutY - 60}px)` }], LIFT + Math.abs(i - (count - 1) / 2) / count * 520, 560, smooth);
-          });
-          run(brand, [{ transform: 'none' }, { transform: `translateY(${-cutY - 40}px)` }], LIFT, 540, smooth);
-          run(hair, [{ opacity: 1 }, { opacity: 1 }], 0, CUT - 200).onfinish = preparePage;
-          run(loader, [{ opacity: 1 }, { opacity: 1 }], 0, END).onfinish = finish;
-        }
-        // Un toque, un clic o una tecla adelantan la intro hasta que se levanta el flequillo.
-        function skip(event) {
-          event.preventDefault();
-          if (!started) return finish();
-          preparePage();
-          animations.forEach((animation) => { if (animation.currentTime < LIFT) animation.currentTime = LIFT; });
-        }
-        loader.addEventListener('click', skip);
-        loader.addEventListener('keydown', skip);
-        loader.addEventListener('cancel', skip);
-        loader.addEventListener('wheel', (event) => event.preventDefault(), { passive: false });
-        window.addEventListener('pagehide', finish, { once: true });
-
-        // Empieza con el logo y la página listos; como mucho espera 1,5 s.
-        readyTimer = setTimeout(start, 1500);
-        Promise.all([
-          brand.children[0].decode().catch(() => {}),
-          new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true })),
-        ]).then(start);
-      })();
-    </script>
+    <script src="/intro.js"></script>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
       <div class="header-inner">
@@ -160,7 +51,7 @@
         </nav>
         <div class="header-end">
           <div class="header-socials" hidden><a class="header-social" data-social="facebook" aria-label="Facebook de Jian Salón Kids" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8H17V2.3c-.8-.1-1.7-.3-2.6-.3-2.6 0-4.4 1.6-4.4 4.6v2.9H7V13h3v9h3.5Z"/></svg></a><a class="header-social" data-social="tiktok" aria-label="TikTok de Jian Salón Kids" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 2h-3v13.3a3 3 0 1 1-2.5-3V9.2a6.1 6.1 0 1 0 5.5 6.1V8a9 9 0 0 0 5 1.6V6.5A5.5 5.5 0 0 1 16 2Z"/></svg></a></div>
-          <a class="header-book" data-whatsapp>Reservar cita</a>
+          <a class="header-book" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Reservar cita</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="dialog">Menú</button>
         </div>
       </div>
@@ -184,7 +75,7 @@
         <a href="#visitanos">Visítanos</a>
       </nav>
       <div class="mobile-menu-end">
-        <a class="header-book" data-whatsapp>Reservar por WhatsApp</a>
+        <a class="header-book" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Reservar por WhatsApp</a>
         <div class="mobile-menu-row"><a class="mobile-menu-address" href="https://maps.app.goo.gl/S9sknLK7RaPZSHfx6" target="_blank" rel="noopener noreferrer">Av. Los Quechuas 1338</a><div><a class="header-social" data-social="facebook" aria-label="Facebook de Jian Salón Kids" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8H17V2.3c-.8-.1-1.7-.3-2.6-.3-2.6 0-4.4 1.6-4.4 4.6v2.9H7V13h3v9h3.5Z"/></svg></a><a class="header-social" data-social="tiktok" aria-label="TikTok de Jian Salón Kids" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16 2h-3v13.3a3 3 0 1 1-2.5-3V9.2a6.1 6.1 0 1 0 5.5 6.1V8a9 9 0 0 0 5 1.6V6.5A5.5 5.5 0 0 1 16 2Z"/></svg></a></div></div>
       </div>
     </dialog>
@@ -194,7 +85,7 @@
         <div class="hero-copy">
           <h1 id="hero-heading"><span>Pequeños looks.</span> <span>Grandes</span> <span class="green-word">sonrisas.</span></h1>
           <p>Cortes para niños y niñas, con paciencia y mucho cariño. Un espacio para que su próximo look sea un momento feliz.</p>
-          <div class="hero-actions"><a class="button button-green" data-whatsapp>¡Vamos por un nuevo look! <i data-lucide="arrow-up-right"></i></a><a class="text-link" href="#nosotros">Conoce más <i data-lucide="arrow-down"></i></a></div>
+          <div class="hero-actions"><a class="button button-green" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>¡Vamos por un nuevo look! <i data-lucide="arrow-up-right"></i></a><a class="text-link" href="#nosotros">Conoce más <i data-lucide="arrow-down"></i></a></div>
           <p class="hero-facts"><strong>Av. Los Quechuas 1338</strong><br />De 10 a. m. a 9 p. m.</p>
         </div>
         <div class="hero-scene">
@@ -274,7 +165,7 @@
             <button type="button" aria-pressed="false">De perfil</button>
           </div>
           <p>Así se vive un cambio de look en Jian: desde el inicio del corte hasta los últimos detalles.</p>
-          <a class="button button-dark" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Vi la sección de antes y después y quisiera coordinar un corte para mi peque.">Reservar un corte</a>
+          <a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Vi la sección de antes y después y quisiera coordinar un corte para mi peque.">Reservar un corte</a>
         </div>
       </section>
 
@@ -295,7 +186,7 @@
               <button type="button" aria-pressed="false">¿Y si no se queda quieto?</button>
               <button type="button" aria-pressed="false">¿Puedo pedir un look?</button>
             </div>
-            <div class="ask-actions"><a class="button button-dark" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me gustaría conversar con Edgar Alata sobre el próximo corte de mi peque y coordinar una visita.">Hablemos de su próximo look</a><a class="text-link" href="#videos">Conócelo en video <i data-lucide="arrow-down"></i></a></div>
+            <div class="ask-actions"><a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me gustaría conversar con Edgar Alata sobre el próximo corte de mi peque y coordinar una visita.">Hablemos de su próximo look</a><a class="text-link" href="#videos">Conócelo en video <i data-lucide="arrow-down"></i></a></div>
           </div>
         </div>
       </section>
@@ -306,7 +197,7 @@
             <h2 id="presentation-heading"><span>Mucho gusto.</span> <span>Somos Jian.</span></h2>
             <p>Conoce un poquito más de nosotros antes de tu visita. Dale play a nuestra presentación.</p>
             <p class="steps-video-title">En el video: «¿Cómo cortarle el cabello a un niño con autismo?»</p>
-            <a class="button button-dark" data-whatsapp>Coordinar una visita</a>
+            <a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Coordinar una visita</a>
           </div>
           <div class="steps-player">
             <video controls playsinline preload="none" poster="/galeria/presentacion-portada.webp" aria-label="Presentación de Jian Salón Kids"><source src="/videos/presentacion-jian.mp4" type="video/mp4" />Tu navegador no puede reproducir este video. <a href="/videos/presentacion-jian.mp4">Abrir presentación</a></video>
@@ -338,7 +229,7 @@
               <button class="hop-square" type="button" data-time="70"><b aria-hidden="true">6</b><span>Edgar te espera</span></button>
               <svg class="hop-shoes" viewBox="0 0 44 44" aria-hidden="true"><g fill="#faf9f6" stroke="#282b24" stroke-width="2.5"><path d="M6 20C5 9 9 3 14 3s7 6 5 15l-1 6H8Z" /><path d="M8 28h10v6a5 5 0 0 1-10 0Z" /><path d="M38 20C39 9 35 3 30 3s-7 6-5 15l1 6h10Z" /><path d="M26 28h10v6a5 5 0 0 1-10 0Z" /></g></svg>
             </div>
-            <div class="hop-actions"><a class="button button-dark" data-whatsapp>Reservar por WhatsApp</a><a class="text-link" href="#visitanos">Cómo llegar <i data-lucide="arrow-up-right"></i></a></div>
+            <div class="hop-actions"><a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Reservar por WhatsApp</a><a class="text-link" href="#visitanos">Cómo llegar <i data-lucide="arrow-up-right"></i></a></div>
           </div>
           <div class="hop-player">
             <video controls playsinline preload="none" poster="/galeria/salon-sillas-infantiles.webp" aria-label="Un recorrido por Jian"><source src="/videos/video_principal.mp4" type="video/mp4" />Tu navegador no puede reproducir este video. <a href="/videos/video_principal.mp4">Abrir recorrido</a></video>
@@ -397,7 +288,7 @@
             <p class="shop-empty" id="shop-empty" hidden>Pronto añadiremos artículos de esta categoría. Mientras tanto, consúltanos por WhatsApp.</p>
             <div class="shop-more-wrap"><button class="button shop-more" id="shop-more" type="button" hidden>Ver más artículos <i data-lucide="plus"></i></button></div>
           </div>
-          <div class="shop-note"><span class="shop-note-icon"><i data-lucide="message-circle"></i></span><div><strong>¿Te ayudamos a elegir?</strong><p>Escríbenos para consultar precios y disponibilidad de los productos para el cabello.</p></div><a class="text-link" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera información sobre los productos y juguetes que venden. ¿Me pueden compartir las opciones disponibles?">Hablemos <i data-lucide="arrow-up-right"></i></a></div>
+          <div class="shop-note"><span class="shop-note-icon"><i data-lucide="message-circle"></i></span><div><strong>¿Te ayudamos a elegir?</strong><p>Escríbenos para consultar precios y disponibilidad de los productos para el cabello.</p></div><a class="text-link" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera información sobre los productos y juguetes que venden. ¿Me pueden compartir las opciones disponibles?">Hablemos <i data-lucide="arrow-up-right"></i></a></div>
         </div>
       </section>
 
@@ -418,7 +309,7 @@
           <article class="bear-copy" id="aretes-bebe" aria-labelledby="earrings-heading">
             <h2 id="earrings-heading">Un detalle especial.</h2>
             <p>Consulta por nuestros aretes para bebé. Te compartimos los modelos, materiales, precios y disponibilidad para ayudarte a elegir.</p>
-            <a class="button button-dark" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera conocer los aretes para bebé. ¿Me comparten fotos de los modelos, materiales, precios y disponibilidad?">Consultar aretes</a>
+            <a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera conocer los aretes para bebé. ¿Me comparten fotos de los modelos, materiales, precios y disponibilidad?">Consultar aretes</a>
           </article>
           <svg class="bear-drawing" viewBox="0 0 480 440" role="img" aria-label="Ilustración de una osita con aretes">
             <path d="M96 440c-6-92 50-142 144-142s150 50 144 142Z" fill="#477a14"/>
@@ -439,7 +330,7 @@
               <li><button type="button" aria-pressed="false">Trae su juguete favorito para acompañarlo.</button></li>
               <li><button type="button" aria-pressed="false">Cuéntanos sus gustos y qué le ayuda a sentirse cómodo.</button></li>
             </ul>
-            <a class="text-link" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera algunos consejos para preparar la próxima visita de mi peque.">Pedir un consejo</a>
+            <a class="text-link" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Quisiera algunos consejos para preparar la próxima visita de mi peque.">Pedir un consejo</a>
           </article>
         </div>
       </section>
@@ -450,7 +341,7 @@
             <h2 id="birthday-heading">¡Feliz cumpleaños!</h2>
             <p class="pinata-offer">25 % de descuento por tu cumpleaños</p>
             <p>Un nuevo look para un día especial.</p>
-            <div class="pinata-actions"><a class="button button-green" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me interesa la promoción de 25 % de descuento por cumpleaños. ¿Me confirman la vigencia, los servicios incluidos y las condiciones?">Consultar promoción</a><button class="button pinata-hit" type="button" hidden>Pegarle a la piñata</button></div>
+            <div class="pinata-actions"><a class="button button-green" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me interesa la promoción de 25 % de descuento por cumpleaños. ¿Me confirman la vigencia, los servicios incluidos y las condiciones?">Consultar promoción</a><button class="button pinata-hit" type="button" hidden>Pegarle a la piñata</button></div>
             <p class="pinata-note">Consulta la vigencia y las condiciones al reservar.</p>
           </div>
           <svg class="pinata-drawing" viewBox="0 0 480 480" aria-hidden="true"><g class="pinata-ticket"><rect x="116" y="176" width="248" height="132" rx="18" fill="#faf9f6"/><path d="M134 176v132" stroke="#282b24" stroke-width="3" stroke-dasharray="7 8" /><text x="250" y="266" text-anchor="middle" font-size="86" letter-spacing="-4" fill="#e4483a">25 %</text></g>
@@ -461,7 +352,7 @@
       <section class="doors" id="preguntas-frecuentes" aria-labelledby="faq-heading">
         <div class="doors-head">
           <h2 id="faq-heading"><span>Grandes preguntas,</span> <span>respuestas claritas.</span></h2>
-          <div class="doors-contact"><p>¿Te quedó alguna duda? Estamos a un mensajito.</p><a class="button button-dark" data-whatsapp>Hablemos por WhatsApp</a></div>
+          <div class="doors-contact"><p>¿Te quedó alguna duda? Estamos a un mensajito.</p><a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Hablemos por WhatsApp</a></div>
         </div>
         <div class="doors-row">
           <div class="door" style="--door: #79c624"><div class="door-inside">
@@ -493,7 +384,7 @@
             <h2 id="visit-heading"><span>Un nuevo look.</span> <span>Un lindo plan.</span></h2>
             <p>Ven por un corte. Vuelve por las sonrisas. Nos encantará conocer a tu peque.</p>
             <address class="store-details"><strong>Av. Los Quechuas 1338</strong><span>De 10:00 a. m. a 9:00 p. m.</span><span>WhatsApp: +51 999 191 146</span><a href="https://maps.app.goo.gl/S9sknLK7RaPZSHfx6" target="_blank" rel="noopener noreferrer">Ver cómo llegar en Google Maps</a></address>
-            <div class="store-actions"><a class="button button-dark" data-whatsapp>Reservar su próximo look</a><button class="button store-knock" type="button" hidden>Tocar la puerta</button></div>
+            <div class="store-actions"><a class="button button-dark" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>Reservar su próximo look</a><button class="button store-knock" type="button" hidden>Tocar la puerta</button></div>
           </div>
           <svg class="store-art" viewBox="0 0 640 520" role="img" aria-label="Dibujo de la fachada de Jian Salón Kids">
             <circle class="store-sun" cx="590" cy="44" r="34" fill="#f0b83f"/><path class="store-night" d="M600 14a34 34 0 1 0 22 50a28 28 0 0 1-22-50Z" fill="#faf9f6"/><g class="store-night" fill="#f0b83f"><circle cx="20" cy="60" r="4"/><circle cx="8" cy="170" r="3"/><circle cx="628" cy="150" r="4"/><circle cx="70" cy="14" r="3"/></g>
@@ -515,7 +406,7 @@
       <div class="street-main">
         <p class="street-motto"><span>Pequeños looks.</span> <span>Grandes sonrisas.</span></p>
         <nav class="street-links" aria-label="Pie de página"><a href="#nosotros">La experiencia</a><a href="#galeria">Galería</a><a href="#estilista">El estilista</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visítanos</a></nav>
-        <div class="street-links"><a data-social="facebook" target="_blank" rel="noopener noreferrer" hidden>Facebook</a><a data-social="tiktok" target="_blank" rel="noopener noreferrer" hidden>TikTok</a><a data-whatsapp>WhatsApp</a></div>
+        <div class="street-links"><a data-social="facebook" target="_blank" rel="noopener noreferrer" hidden>Facebook</a><a data-social="tiktok" target="_blank" rel="noopener noreferrer" hidden>TikTok</a><a href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp>WhatsApp</a></div>
       </div>
       <div class="street-bottom"><img src="/logo.webp" alt="Jian Salón Kids" width="720" height="540" loading="lazy" /><span>© <span id="year"></span> Jian Salon Kids. Hecho con cariño.</span><a class="street-top" href="#inicio">Volver arriba</a></div>
     </footer>
@@ -534,7 +425,7 @@
     <aside class="promo" id="promo" aria-label="Promoción de cumpleaños" hidden>
       <strong>¡Feliz cumpleaños!</strong>
       <span>25 % de descuento por tu cumpleaños</span>
-      <a class="button button-green" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me interesa la promoción de 25 % de descuento por cumpleaños. ¿Me confirman la vigencia, los servicios incluidos y las condiciones?">Consultar promoción</a>
+      <a class="button button-green" href="https://wa.me/51999191146" target="_blank" rel="noopener noreferrer" data-whatsapp data-whatsapp-message="¡Hola, Jian Salón Kids! Me interesa la promoción de 25 % de descuento por cumpleaños. ¿Me confirman la vigencia, los servicios incluidos y las condiciones?">Consultar promoción</a>
       <button class="promo-close" type="button" aria-label="Cerrar anuncio">×</button>
     </aside>
     <dialog class="look-dialog" id="look-dialog" aria-label="Vista ampliada de la galería" aria-describedby="look-caption">
