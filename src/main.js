@@ -1,29 +1,27 @@
-import './style.css';
-import './joy-strip.css';
-import './gallery.css';
-import './tour.css';
-import './clips.css';
-import './shop.css';
-import './reviews.css';
-import './stylist.css';
-import './transformations.css';
-import './jian-sections.css';
-import './scroll-animations.css';
-import './header.css';
-import './whatsapp-widget.css';
 import { initTransformations } from './transformations.js';
 import { initGallery } from './gallery.js';
 import { initSocialLinks } from './social-links.js';
 import { initHeader } from './header.js';
+import { initHero } from './hero.js';
+import { initExperience } from './experience.js';
+import { initStylist } from './stylist.js';
+import { initPresentation } from './presentation.js';
+import { initTour } from './tour.js';
+import { initMoments } from './moments.js';
 import { initClips } from './clips.js';
+import { initBear } from './bear.js';
+import { initPinata } from './pinata.js';
+import { initPromo } from './promo.js';
+import { initDoors } from './doors.js';
+import { initStore } from './store.js';
 import { initShop } from './shop.js';
 import { initReviews } from './reviews.js';
 import { initScrollAnimations } from './scroll-animations.js';
 import { initWhatsAppWidget } from './whatsapp-widget.js';
 import { getWhatsAppUrl } from './whatsapp.js';
-import { createIcons, ArrowUpRight, ArrowDown, ArrowRight, ArrowUp, MessageCircle, Menu, X, Heart, Scissors, Sprout, Sparkles, Smile, HandHeart, WandSparkles, Clock3, Plus, Info, Clapperboard, ChevronLeft, ChevronRight, MapPin, ShoppingBag, Droplets, Blocks } from 'lucide';
+import { createIcons, ArrowUpRight, ArrowDown, ArrowRight, MessageCircle, X, Plus, ChevronLeft, ChevronRight } from 'lucide';
 
-const icons = { ArrowUpRight, ArrowDown, ArrowRight, ArrowUp, MessageCircle, Menu, X, Heart, Scissors, Sprout, Sparkles, Smile, HandHeart, WandSparkles, Clock3, Plus, Info, Clapperboard, ChevronLeft, ChevronRight, MapPin, ShoppingBag, Droplets, Blocks };
+const icons = { ArrowUpRight, ArrowDown, ArrowRight, MessageCircle, X, Plus, ChevronLeft, ChevronRight };
 createIcons({ icons, attrs: { 'stroke-width': 1.7 } });
 initGallery();
 initTransformations();
@@ -38,18 +36,22 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
 });
 
 initHeader();
+initHero();
+initExperience();
+initStylist();
+initPresentation();
+initTour();
+initMoments();
+initBear();
+initPinata();
+initDoors();
+initStore();
 initSocialLinks();
 initClips();
 initShop();
 initReviews();
 initScrollAnimations();
 initWhatsAppWidget();
+initPromo();
 
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// Keep the FAQ easy to scan: only one answer is expanded at a time.
-document.querySelectorAll('.faq-list details').forEach((detail) => {
-  detail.addEventListener('toggle', () => {
-    if (detail.open) document.querySelectorAll('.faq-list details').forEach((other) => { if (other !== detail) other.open = false; });
-  });
-});
