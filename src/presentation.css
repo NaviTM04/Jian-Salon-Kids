@@ -1,0 +1,45 @@
+/* «Paso a paso»: el video de presentación y, al lado, los momentos de la visita. */
+.steps { --side: max(56px, calc((100% - 1280px) / 2)); padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: #faf9f6; color: var(--ink); }
+.steps-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, .78fr); gap: clamp(30px, 4.5vw, 70px); align-items: center; }
+.steps-intro { display: grid; gap: 24px; justify-items: start; }
+.steps-intro h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(42px, 5.2vw, 84px); letter-spacing: -.034em; line-height: 1; }
+.steps-intro h2 > span { display: block; }
+.steps-intro p { max-width: 46ch; margin: 0; color: #5d6055; font-size: 17px; line-height: 1.6; }
+.steps-intro .steps-video-title { color: var(--ink); font-weight: 650; }
+.steps-intro .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
+
+.steps-player { position: relative; width: clamp(260px, min(29vw, calc((100svh - 235px) * .5624)), 400px); aspect-ratio: 478 / 850; border-radius: 32px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 10px var(--green), 0 30px 40px -20px #282b2466; }
+.steps-player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.steps-player:fullscreen video, .steps-player video:fullscreen { object-fit: contain; }
+.steps-play { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 26px 0 10px; border: 0; border-radius: 40px; background: #faf9f6; color: var(--ink); font: 700 17px/1 var(--body); white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px #282b2466; transition: scale .2s; }
+.steps-play[hidden] { display: none; }
+.steps-play:hover { scale: 1.04; }
+.steps-play i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--green); }
+.steps-play i::before { content: ''; margin-left: 4px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: var(--ink); }
+
+/* La línea verde crece con --progress (0 a 1), que marca presentation.js. */
+.steps-list { position: relative; margin: 0; padding: 0; list-style: none; }
+.steps-list::before, .steps-list::after { content: ''; position: absolute; left: 14px; top: 28px; width: 4px; height: calc(100% - 56px); border-radius: 2px; background: #dfe5d3; }
+.steps-list::after { height: calc((100% - 56px) * var(--progress, 0)); background: var(--green); }
+.steps-list button { position: relative; z-index: 1; display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: #5d6055; font: 650 17px/1.2 var(--body); text-align: left; cursor: pointer; }
+.steps-list button::before { content: ''; box-sizing: border-box; width: 20px; height: 20px; margin-left: 6px; border: 4px solid #dfe5d3; border-radius: 50%; background: #faf9f6; }
+.steps-list button:hover { color: var(--ink); }
+.steps-list time { font-size: 14.5px; font-weight: 500; color: #6d7063; }
+.steps-list .is-done::before { border-color: var(--green); background: var(--green); }
+.steps-list [aria-current] { color: var(--ink); font-family: var(--heading); font-size: 22px; letter-spacing: -.01em; }
+.steps-list [aria-current]::before { width: 32px; height: 32px; margin-left: 0; border: 9px solid var(--green); background: var(--ink); }
+.steps :is(a, button):focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .steps { --side: 35px; }
+  .steps-grid { grid-template-columns: auto minmax(0, 1fr); }
+  .steps-intro { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .steps { --side: 20px; }
+  .steps-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .steps-intro h2 { font-size: clamp(40px, 11.6vw, 64px); }
+  .steps-intro p { font-size: 16px; }
+  .steps-player { width: min(76vw, 340px); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .steps-play { transition: none; } }
