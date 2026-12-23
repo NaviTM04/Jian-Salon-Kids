@@ -1,28 +1,47 @@
-.transformation { background: #eef3e7; }
-.transformation-heading .eyebrow { color: var(--green-dark); gap: 9px; }
-.transformation-heading .eyebrow svg { width: 18px; height: 18px; }
-.transformation-heading > p { max-width: 350px; font-size: 16px; line-height: 1.7; color: #56624e; }
-.transformation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.transformation-result figcaption { background: #e5eddd; }
-.transformation-card { margin: 0; min-width: 0; overflow: hidden; background: #fff; border: 1px solid #dce5d5; border-radius: 18px; }
-.transformation-photo { position: relative; aspect-ratio: 3 / 4; }
-.transformation-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.transformation-badge { position: absolute; top: 14px; left: 14px; padding: 8px 14px; background: #fff; color: #34402c; border-radius: 24px; font-size: 14px; font-weight: 600; }
-.transformation-badge-after { background: #365727; color: #fff; }
-.transformation-card figcaption { padding: 22px; }
-.transformation-card h3 { margin: 0 0 8px; font-family: var(--heading); font-size: 23px; font-weight: 500; }
-.transformation-card p { margin: 0; font-size: 16px; line-height: 1.6; color: #56624e; }
-.transformation-footer { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.transformation-footer p { font-size: 16px; color: #46573b; }
-.transformation-footer .button { min-height: 48px; font-size: 14px; }
-.transformation-footer a:focus-visible { outline: 3px solid #365727; outline-offset: 4px; }
-@media (max-width: 760px) {
-  .transformation-grid { gap: 12px; }
-  .transformation-card figcaption { padding: 14px 10px; min-height: 112px; }
-  .transformation-card h3 { font-size: 21px; }
-  .transformation-card p { font-size: 14px; }
-  .transformation-badge { top: 8px; left: 8px; padding: 5px 8px; font-size: 12px; }
-  .transformation-heading > p { max-width: 100%; }
-  .transformation-footer { flex-direction: column; text-align: center; gap: 12px; }
-}
+/* «Giro»: las fotos del antes y el después van en una silla que gira. */
+.turn { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; margin-top: -1px; scroll-margin-top: -24px; padding: clamp(44px, 4vw, 64px) var(--side) clamp(44px, 4vw, 60px); overflow: clip; background: var(--green); color: var(--ink); }
+.turn-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.turn-stage h2 { display: contents; }
+.turn-stage h2 span { font-family: var(--heading); font-weight: 700; font-size: clamp(42px, 5.4vw, 88px); letter-spacing: -.034em; line-height: .98; text-wrap: balance; transition: opacity .5s; }
+.turn-stage h2 span:first-child { text-align: right; }
+.turn-stage h2 span:last-child { order: 3; }
+.turn[data-view='before'] h2 span:last-child, .turn[data-view='after'] h2 span:first-child { opacity: .38; }
 
+.turn-chair { --w: clamp(270px, min(31vw, 41svh), 440px); --depth: calc(var(--w) * .2887); order: 2; display: grid; justify-items: center; perspective: 1500px; user-select: none; -webkit-user-select: none; }
+.turn[data-view] .turn-chair { touch-action: pan-y; cursor: grab; }
+.turn .turn-chair.is-dragging { cursor: grabbing; }
+.turn-prism { position: relative; width: var(--w); aspect-ratio: 1 / 1.1; transform-style: preserve-3d; transform: translateZ(calc(var(--depth) * -1)) rotateY(var(--angle, 0deg)); }
+.turn-face { position: absolute; inset: 0; margin: 0; overflow: hidden; border: 10px solid var(--paper); border-radius: 18px; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(var(--turn)) translateZ(var(--depth)); }
+.turn-face:nth-child(1) { --turn: 0deg; }
+.turn-face:nth-child(2) { --turn: 120deg; }
+.turn-face:nth-child(3) { --turn: 240deg; }
+.turn-face::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: var(--shade, 0); }
+.turn-crop { position: absolute; inset: 0; overflow: hidden; border-radius: 9px; background: #dfe5d3; }
+/* Encuadres: la cabeza queda en el mismo sitio y con el mismo tamaño en las tres fotos. */
+.turn-crop img { position: absolute; max-width: none; height: auto; pointer-events: none; }
+.turn-face:nth-child(1) img { width: 128%; left: -16.7%; top: -17%; }
+.turn-face:nth-child(2) img { width: 150.2%; left: -42.3%; top: -18%; }
+.turn-face:nth-child(3) img { width: 120%; left: -18.7%; top: -2.3%; }
+.turn-base { width: calc(var(--w) * .62); margin-top: 12px; }
+
+.turn-foot { display: grid; justify-items: center; gap: 16px; margin-top: 20px; text-align: center; }
+.turn-foot p { max-width: 44ch; margin: 0; font-size: 17px; line-height: 1.6; }
+.turn-foot .button { min-height: 56px; padding: 14px 26px; border-radius: 12px; font-size: 16px; }
+.turn-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: #282b241f; }
+.turn-views button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 650 15px/1 var(--body); cursor: pointer; }
+.turn-views button:hover { background: #282b2418; }
+.turn-views button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.turn-foot :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 1100px) { .turn { --side: 35px; } }
+@media (max-width: 860px) {
+  .turn-stage { grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center; }
+  .turn-stage h2 { display: block; margin: 0; }
+  .turn-stage h2 span, .turn-stage h2 span:first-child { display: block; text-align: center; }
+  .turn-chair { --w: min(72vw, 400px); margin-top: 14px; }
+}
+@media (max-width: 760px) {
+  .turn { --side: 20px; scroll-margin-top: -20px; }
+  .turn-stage h2 span { font-size: clamp(38px, 10.8vw, 64px); }
+  .turn-foot p { font-size: 16px; }
+}
