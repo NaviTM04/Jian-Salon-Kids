@@ -1,87 +1,47 @@
-.family-reviews { padding-bottom: 100px; }
-.reviews-heading .eyebrow { color: var(--green-dark); gap: 9px; }
-.reviews-heading .eyebrow svg { width: 15px; height: 15px; }
-.reviews-feature { display: grid; grid-template-columns: .8fr 1.2fr; min-width: 0; border: 1px solid #e0e5d7; border-radius: 21px; background: #edf1e5; overflow: hidden; }
-.reviews-photo { position: relative; min-height: 415px; min-width: 0; overflow: hidden; }
-.reviews-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
-.reviews-photo::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #1e301ba3); pointer-events: none; }
-.reviews-photo-label { position: absolute; z-index: 1; left: 25px; right: 20px; bottom: 25px; display: flex; align-items: center; gap: 9px; color: #fff; font-size: 11px; font-weight: 500; line-height: 1.7; }
-.reviews-photo-label svg { width: 17px; height: 17px; }
-.reviews-photo-spark { position: absolute; top: 15px; right: 17px; color: #e5f1ce; font-size: 51px; line-height: 1; transform: rotate(12deg); }
-.reviews-invitation { padding: 43px 46px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; }
-.reviews-google { display: inline-flex; align-items: center; gap: 10px; padding: 9px 13px 9px 9px; border-radius: 10px; background: #fafbf5; border: 1px solid #e3e7da; }
-.reviews-google-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e7eadf; font-family: var(--heading); font-size: 23px; font-weight: 650; line-height: 1; color: #586d43; background: white; }
-.reviews-google > span:nth-child(2) { font-size: 6px; letter-spacing: 1.1px; color: #7c8670; line-height: 1.7; }
-.reviews-google strong { display: block; font-size: 11px; font-weight: 550; color: var(--ink); letter-spacing: 0; }
-.reviews-google > svg { width: 16px; height: 16px; color: #758268; margin-left: 15px; }
-.reviews-invitation h3 { font-family: var(--heading); font-size: 32px; font-weight: 500; letter-spacing: -.9px; line-height: 1.14; margin: 25px 0 17px; }
-.reviews-invitation h3 .serif-accent { color: var(--green-dark); }
-.reviews-invitation > p { font-size: 12px; line-height: 1.9; color: #737c67; max-width: 400px; margin: 0; }
-.reviews-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; margin-top: 25px; }
-.reviews-actions .button { min-height: 47px; font-size: 12px; padding: 14px 18px; gap: 14px; }
-.reviews-actions .button svg { width: 18px; height: 18px; }
-.reviews-actions .text-link { font-size: 11px; gap: 9px; }
-.reviews-invitation > .reviews-source-note { display: flex; align-items: flex-start; gap: 6px; font-size: 8px; line-height: 1.7; color: #828b76; margin-top: 24px; max-width: 390px; }
-.reviews-source-note svg { width: 12px; height: 12px; margin-top: 1px; }
-.reviews-share { display: flex; align-items: center; gap: 17px; margin-top: 22px; padding: 24px 29px; background: #f0eee8; border: 1px solid #e7e4db; border-radius: 13px; }
-.reviews-share-icon { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border: 1px solid #d9d7c9; background: #faf9f6; border-radius: 50%; color: #72815e; }
-.reviews-share-icon svg { width: 21px; height: 21px; }
-.reviews-share > div { flex: 1; min-width: 0; }
-.reviews-share h3 { font-size: 14px; font-weight: 550; margin: 0 0 6px; }
-.reviews-share p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 0; max-width: 550px; }
-.reviews-share p strong { font-weight: 550; color: #68715d; }
-.reviews-write { flex-shrink: 0; background: transparent; color: var(--ink); min-height: 44px; border: 1px solid #b8beac; font-size: 11px; padding: 12px 15px; gap: 11px; }
-.reviews-write svg { width: 17px; height: 17px; }
-.family-reviews [hidden] { display: none !important; }
-.reviews-published { margin-top: 26px; text-align: center; }
-.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: left; }
-.family-review-card { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 26px; border: 1px solid var(--line); border-radius: 13px; background: #f5f5ed; }
-.family-review-rating { display: flex; gap: 3px; color: #617e3c; font-size: 17px; margin-bottom: 17px; }
-.family-review-card blockquote { margin: 0 0 25px; flex: 1; font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; color: #626a58; }
-.family-review-card figcaption { display: flex; align-items: center; gap: 11px; }
-.family-review-initial { width: 34px; height: 34px; display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #e2eacf; color: #597144; font-size: 13px; }
-.family-review-card figcaption strong { display: block; font-size: 12px; font-weight: 550; }
-.family-review-card figcaption small { display: block; font-size: 9px; color: var(--muted); margin-top: 5px; }
-.family-review-original { font-size: 9px; color: #6d785f; margin-top: 17px; text-decoration: underline; text-underline-offset: 3px; }
-.reviews-more { margin-top: 25px; color: var(--ink); background: transparent; border: 1px solid #c8cfbb; font-size: 12px; }
-@media (max-width: 1100px) {
-  .family-reviews { padding-bottom: 75px; }
-  .reviews-invitation { padding: 33px; }
-  .reviews-invitation h3 { font-size: 28px; }
-  .reviews-share { padding: 23px; gap: 14px; flex-wrap: wrap; }
-  .reviews-share > div { flex-basis: 65%; }
-  .reviews-write { margin-left: 57px; }
-}
+/* «Caritas»: la familia elige cómo salió su peque y la carita grande la imita. */
+.mood { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: #edf3e2; color: var(--ink); }
+.mood-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.mood-copy { display: grid; gap: 22px; justify-items: start; }
+.mood h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(40px, 4.7vw, 76px); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
+.mood-copy > p { max-width: 52ch; margin: 0; font-size: 17px; line-height: 1.6; }
+.mood-copy > .mood-note { font-size: 15px; color: #565a4e; }
+.mood-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 600px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mood-faces legend { padding: 0 0 14px; font: 700 24px/1.2 var(--heading); letter-spacing: -.015em; }
+.mood-faces button { display: grid; justify-items: center; align-content: start; gap: 9px; padding: 12px 6px; border: 0; border-radius: 20px; background: none; color: var(--ink); font: 650 16px/1.2 var(--body); cursor: pointer; }
+.mood-faces button[aria-pressed='true'] { background: #fff; box-shadow: 0 10px 20px -14px #282b2480; }
+.mood-faces svg { width: 74px; max-width: 100%; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.mood-faces button:hover svg { transform: translateY(-5px) rotate(-5deg); }
+.mood svg { display: block; overflow: visible; fill: var(--ink); }
+.mood-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mood-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
+.mood-actions .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
+.mood-actions .text-link { min-height: 44px; font-size: 16px; }
+.mood :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.mood-side { position: relative; justify-self: center; width: min(100%, calc((100svh - 200px) * .75), 500px); min-width: 0; }
+.mood-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 34px; }
+.mood-big { position: absolute; left: -17%; bottom: -5%; width: 47%; filter: drop-shadow(0 12px 14px #282b2440); }
+
+/* Testimonios reales: solo se muestran cuando hay alguno autorizado en reviews-data.js. */
+.mood [hidden] { display: none !important; }
+.reviews-published { margin-top: clamp(50px, 5vw, 76px); text-align: center; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; text-align: left; }
+.family-review-card { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 28px; border-radius: 22px; background: #fff; }
+.family-review-rating { display: flex; gap: 3px; margin-bottom: 14px; color: var(--green-dark); font-size: 21px; }
+.family-review-card blockquote { flex: 1; margin: 0 0 24px; font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+.family-review-card figcaption { display: flex; align-items: center; gap: 12px; }
+.family-review-initial { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--green); font: 700 19px/1 var(--heading); }
+.family-review-card figcaption strong { display: block; font-size: 16px; font-weight: 700; }
+.family-review-card figcaption small { display: block; margin-top: 3px; font-size: 14px; color: #565a4e; }
+.family-review-original { margin-top: 17px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.reviews-more { min-height: 52px; margin-top: 26px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 16px; }
+
+@media (max-width: 1100px) { .mood { --side: 35px; } }
+@media (max-width: 860px) { .mood-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
-  .family-reviews { padding-bottom: 60px; }
-  .reviews-feature { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
-  .reviews-photo { min-height: 325px; }
-  .reviews-photo > img { object-position: center 43%; }
-  .reviews-photo-label { left: 22px; bottom: 22px; font-size: 10px; }
-  .reviews-photo-spark { font-size: 43px; }
-  .reviews-invitation { padding: 29px 25px; }
-  .reviews-invitation h3 { font-size: 28px; line-height: 1.12; margin-top: 23px; }
-  .reviews-invitation > p { font-size: 11px; max-width: 100%; }
-  .reviews-actions { margin-top: 23px; gap: 17px; }
-  .reviews-actions .button { font-size: 11px; }
-  .reviews-actions .text-link { font-size: 10px; }
-  .reviews-invitation > .reviews-source-note { margin-top: 22px; }
-  .reviews-share { padding: 21px; gap: 13px; align-items: flex-start; }
-  .reviews-share-icon { width: 35px; height: 35px; }
-  .reviews-share-icon svg { width: 18px; height: 18px; }
-  .reviews-share h3 { font-size: 13px; line-height: 1.5; }
-  .reviews-share p { font-size: 9px; }
-  .reviews-share > div { flex-basis: 65%; }
-  .reviews-write { margin: 3px 0 0 48px; font-size: 10px; padding-inline: 12px; gap: 9px; }
-  .reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-  .family-review-card { padding: 24px; }
+  .mood { --side: 20px; }
+  .mood h2 { font-size: clamp(38px, 10.8vw, 60px); }
+  .mood-copy > p { font-size: 16px; }
+  .mood-faces { grid-template-columns: 1fr 1fr; }
+  .mood-side { width: 78vw; margin-left: 12vw; }
 }
-@media (max-width: 380px) {
-  .reviews-photo { min-height: 295px; }
-  .reviews-invitation { padding: 26px 21px; }
-  .reviews-invitation h3 { font-size: 26px; }
-  .reviews-share { padding: 18px; }
-  .reviews-share-icon { width: 31px; height: 31px; }
-  .reviews-share > div { flex-basis: 65%; }
-  .reviews-write { margin-left: 44px; font-size: 9px; }
-}
+@media (prefers-reduced-motion: reduce) { .mood-faces svg { transition: none; } }

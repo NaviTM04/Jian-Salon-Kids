@@ -16,29 +16,76 @@ function safeUrl(value) {
   }
 }
 
+const GREETING = '¡Hola, Jian Salón Kids! Quiero compartir mi experiencia. ';
+const wait = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+
+function initFaces(section) {
+  const write = section.querySelector('[data-review-write]');
+  const big = section.querySelector('.mood-big');
+  const buttons = [...section.querySelectorAll('[data-mood]')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let chosen = null;
+  let touched = false;
+
+  const show = (button) => {
+    big.replaceChildren(button.querySelector('svg').cloneNode(true));
+    if (reduced.matches || !big.animate) return;
+    big.animate([
+      { transform: 'scale(.72) rotate(-14deg)' },
+      { transform: 'scale(1.09) rotate(5deg)', offset: .6 },
+      { transform: 'none' },
+    ], { duration: 430, easing: 'ease-out' });
+  };
+
+  write.href = getWhatsAppUrl(GREETING);
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    touched = true;
+    // Tocar la carita elegida la quita del mensaje.
+    chosen = chosen === button ? null : button;
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === chosen)));
+    write.href = getWhatsAppUrl(GREETING + (chosen ? `${chosen.dataset.mood} ` : ''));
+    show(chosen || buttons[0]);
+  }));
+
+  if (reduced.matches || !big.animate || typeof IntersectionObserver !== 'function') return;
+  const bounce = 'cubic-bezier(.2, 1.4, .4, 1)';
+  const entrance = buttons.map((button, index) => button.querySelector('svg').animate(
+    [{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'none' }],
+    { duration: 460, delay: 150 + index * 110, easing: bounce, fill: 'backwards' },
+  ));
+  entrance.push(big.animate(
+    [{ transform: 'scale(0) rotate(-60deg)' }, { transform: 'none' }],
+    { duration: 600, delay: 700, easing: bounce, fill: 'backwards' },
+  ));
+  entrance.forEach((animation) => animation.pause());
+  const observer = new IntersectionObserver(async (entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    entrance.forEach((animation) => animation.play());
+    await wait(1200);
+    // La carita grande enseña cada gesto una vez, salvo que ya hayan elegido.
+    for (const button of [...buttons.slice(1), buttons[0]]) {
+      await wait(900);
+      if (touched) return;
+      show(button);
+    }
+  }, { threshold: .4 });
+  observer.observe(section.querySelector('.mood-faces'));
+}
+
 export function initReviews(items = familyReviews) {
+  const section = document.querySelector('.mood');
+  if (!section) return;
+  initFaces(section);
+
+  // El segundo enlace lleva a Google: a escribir la reseña, a la ficha o, si no hay, a la ubicación.
+  const profile = section.querySelector('[data-review-profile]');
+  const writeUrl = safeUrl(reviewSettings.writeReviewUrl);
   const profileUrl = safeUrl(reviewSettings.profileUrl);
   const locationUrl = safeUrl(reviewSettings.locationUrl);
-  const writeUrl = safeUrl(reviewSettings.writeReviewUrl);
-  document.querySelectorAll('[data-review-profile]').forEach((link) => {
-    if (profileUrl || locationUrl) link.href = profileUrl || locationUrl;
-  });
-  document.querySelector('[data-review-profile-label]').textContent = profileUrl
-    ? 'Ver ficha y opiniones' : 'Ver ubicación en Google';
-  document.querySelectorAll('[data-review-write]').forEach((link) => {
-    link.href = writeUrl || profileUrl || getWhatsAppUrl('¡Hola, Jian Salón Kids! Quisiera compartir mi experiencia de nuestra visita al salón.');
-    link.querySelector('[data-review-write-label]').textContent = writeUrl || profileUrl
-      ? 'Compartir mi opinión' : 'Contar mi experiencia';
-  });
-  if (profileUrl) {
-    document.getElementById('reviews-introduction').textContent = 'Conoce las opiniones directamente en nuestra ficha de Google. Y si ya nos visitaron, cuéntanos cómo les fue: nos ayuda a seguir cuidando cada detalle.';
-    document.getElementById('reviews-source-text').textContent = 'Las opiniones se abren en Google Maps, en una nueva pestaña.';
-  }
-  if (writeUrl || profileUrl) {
-    document.getElementById('reviews-share-instructions').textContent = writeUrl
-      ? 'Comparte tu experiencia en Google. Puede pedirte iniciar sesión para escribir una reseña.'
-      : 'Abre nuestra ficha en Google, entra a Reseñas y elige Escribir una reseña. Google puede pedirte iniciar sesión.';
-  }
+  if (writeUrl || profileUrl || locationUrl) profile.href = writeUrl || profileUrl || locationUrl;
+  if (writeUrl) profile.textContent = 'Escribir reseña en Google';
+  else if (profileUrl) profile.textContent = 'Ver ficha y opiniones';
 
   const approved = getApprovedReviews(items);
   const published = document.getElementById('reviews-published');
