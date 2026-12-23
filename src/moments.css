@@ -1,0 +1,46 @@
+/* «Al instante»: una cámara imprime las fotos de las familias. --p es la medida base del dibujo. */
+.snap { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; isolation: isolate; padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: var(--green); color: var(--ink); }
+.snap-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.snap-copy { display: grid; gap: 24px; justify-items: start; }
+.snap h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(36px, 3.95vw, 62px); letter-spacing: -.034em; line-height: 1.02; }
+.snap h2 span { display: block; }
+.snap-copy > p { max-width: 40ch; margin: 0; font-size: 17px; line-height: 1.6; }
+.snap-again { min-height: 56px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 700 16px/1 var(--body); cursor: pointer; }
+.snap-again:hover { background: #3a3e34; }
+.snap [hidden] { display: none; }
+.snap button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.snap .snap-again:focus-visible { outline-color: #fff; }
+
+.snap-scene { --p: clamp(180px, min(16.6vw, 27.5svh), 260px); position: relative; justify-self: center; width: calc(var(--p) * 2.5); height: calc(var(--p) * 2.36); }
+.snap-camera { position: absolute; z-index: 6; left: 50%; top: 0; width: calc(var(--p) * 1.62); height: calc(var(--p) * .8); translate: -50% 0; border-radius: calc(var(--p) * .13); background: #faf9f6; box-shadow: 0 16px 26px -14px #282b2480; }
+.snap-camera::before { content: ''; position: absolute; inset: auto 0 0; height: 30%; border-radius: 0 0 calc(var(--p) * .13) calc(var(--p) * .13); background: var(--green-dark); }
+.snap-camera::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 7%; height: 5%; border-radius: 9px; background: var(--ink); }
+.snap-lens { position: absolute; z-index: 1; left: 50%; top: 9%; width: 36%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff 0 6%, #0000 7%), radial-gradient(circle, #11150e 0 27%, #4a5a3c 28% 42%, #282b24 43% 64%, #ecd5ab 65%); }
+.snap-bulb { position: absolute; left: 8%; top: 13%; box-sizing: border-box; width: 19%; height: 22%; border: 4px solid var(--ink); border-radius: 8px; background: #ecd5ab; }
+.snap-shutter { position: absolute; right: 8%; top: 12%; width: 18%; min-width: 44px; aspect-ratio: 1; padding: 0; border: 5px solid var(--ink); border-radius: 50%; background: #e4483a; cursor: pointer; transition: scale .12s; }
+.snap-shutter:active { scale: .88; }
+
+/* data-place: 0 al centro, 1 a la izquierda, 2 a la derecha. Lo cambia moments.js. */
+.snap-photo { position: absolute; left: 50%; top: calc(var(--p) * .7); box-sizing: border-box; width: calc(var(--p) * 1.04); margin: 0 0 0 calc(var(--p) * -.52); padding: calc(var(--p) * .045) calc(var(--p) * .045) calc(var(--p) * .06); border-radius: 7px; background: #fff; box-shadow: 0 14px 26px -12px #282b2480; transition: transform .6s cubic-bezier(.3, 1.1, .4, 1); }
+.snap-photo[data-place='0'] { z-index: 3; transform: translate(0, 12%) rotate(-1deg); }
+.snap-photo[data-place='1'] { z-index: 2; transform: translate(-68%, 20%) rotate(-10deg); cursor: pointer; }
+.snap-photo[data-place='2'] { z-index: 1; transform: translate(68%, 19%) rotate(9deg); cursor: pointer; }
+.snap-photo.is-waiting { visibility: hidden; }
+.snap-photo.is-printing { transition: none; }
+.snap-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.snap-photo figcaption { display: grid; place-items: center; min-height: 2.3em; padding: 10px 2px 0; font: 700 clamp(15px, 1.35vw, 19px) / 1.15 var(--heading); letter-spacing: -.015em; text-align: center; }
+.snap-light { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; }
+.snap-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1100px) { .snap { --side: 35px; } }
+@media (max-width: 860px) {
+  .snap-grid { grid-template-columns: minmax(0, 1fr); }
+  .snap h2 { font-size: clamp(38px, 10.8vw, 60px); }
+}
+@media (max-width: 760px) {
+  .snap { --side: 20px; }
+  .snap-copy > p { font-size: 16px; }
+  .snap-scene { --p: min(44vw, 215px); width: 100%; }
+  .snap-photo figcaption { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .snap-photo, .snap-shutter { transition: none; } }
