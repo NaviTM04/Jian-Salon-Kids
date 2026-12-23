@@ -1,0 +1,61 @@
+/* «Paseo»: la galería es un recorrido en carrito. Sin .is-pinned es una tira que se desliza de lado. */
+.ride { position: relative; background: var(--green); scroll-margin-top: -23px; --header: 75px; --floor: clamp(120px, 19svh, 180px); }
+.ride-view { position: relative; height: max(480px, calc(100svh - var(--header))); overflow-x: auto; overflow-y: hidden; background: #edf3e2; }
+.ride-track { position: relative; display: flex; align-items: flex-end; gap: clamp(34px, 4.4vw, 76px); width: max-content; min-width: 100%; height: 100%; padding: 0 9vw 0 max(56px, calc((100vw - 1280px) / 2)); }
+.ride.is-pinned .ride-view { position: sticky; top: var(--header); height: calc(100svh - var(--header)); overflow: clip; }
+.ride.is-pinned .ride-track { will-change: transform; }
+
+.ride-floor { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--floor); overflow: hidden; background: var(--green); }
+.ride-floor b { position: absolute; font: 800 74px/1 var(--heading); color: #69ad1c; }
+.ride-floor::after { content: ''; position: absolute; left: 0; right: 0; bottom: 18%; height: 42%; background: var(--ink); }
+.ride-floor::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(39% - 3px); height: 6px; background: repeating-linear-gradient(90deg, var(--paper) 0 46px, transparent 46px 92px); }
+
+.ride-text { position: relative; flex: none; display: grid; gap: 20px; justify-items: start; align-self: flex-start; width: min(76vw, 590px); margin-top: clamp(30px, 9svh, 96px); }
+.ride-text :is(h2, h3) { margin: 0; font-family: var(--heading); font-weight: 700; letter-spacing: -.034em; line-height: 1; text-wrap: balance; }
+.ride-text h2 { font-size: clamp(42px, 5.2vw, 84px); }
+.ride-text h3 { font-size: clamp(32px, 3.6vw, 56px); }
+.ride-text p { margin: 0; color: #5d6055; font-size: 17px; line-height: 1.6; }
+.ride-text .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
+
+.ride-signs { display: contents; }
+.ride-sign { position: relative; z-index: 0; flex: none; margin-bottom: calc(var(--floor) + var(--post, 40px) - 8px); padding: 12px; border-radius: 20px; background: var(--paper); box-shadow: 0 20px 30px -20px #282b2466; }
+.ride-sign:nth-child(4n + 1) { --post: 46px; }
+.ride-sign:nth-child(4n + 2) { --post: 26px; }
+.ride-sign:nth-child(4n + 3) { --post: 70px; }
+.ride-sign:nth-child(4n) { --post: 30px; }
+.ride-sign::before, .ride-sign::after { content: ''; position: absolute; z-index: -1; top: 100%; width: 12px; height: var(--post); background: var(--green-dark); }
+.ride-sign::before { left: 22%; }
+.ride-sign::after { right: 22%; }
+.ride-photo { display: block; padding: 0; border: 0; border-radius: 11px; background: none; cursor: zoom-in; }
+.ride-media { display: block; height: min(43svh, 400px); aspect-ratio: 3 / 3.7; overflow: hidden; border-radius: 11px; background: #dfe5d3; }
+.ride-media :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ride-sign-video { --post: 26px !important; background: var(--ink); color: var(--paper); }
+.ride-sign-video .ride-media { height: min(52svh, 490px); aspect-ratio: 9 / 15; }
+.ride-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; width: 0; min-width: 100%; padding: 11px 4px 1px; font-size: 15px; font-weight: 650; line-height: 1.25; }
+.ride-caption span { flex: 1 1 0; min-width: min-content; }
+.ride-caption a { flex: none; text-decoration: underline; text-underline-offset: 3px; }
+.ride-sign :focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
+.ride-sign-video :focus-visible { outline-color: var(--green); }
+
+.ride-car { position: absolute; z-index: 3; left: clamp(16px, 15vw, 300px); bottom: calc(var(--floor) * .3); width: clamp(150px, 15vw, 230px); pointer-events: none; }
+.ride-car svg { display: block; width: 100%; overflow: visible; }
+.ride-wheel { transform-box: fill-box; transform-origin: center; }
+.ride-kid { transform-box: fill-box; transform-origin: 50% 100%; }
+.ride-hair-short, .ride-car.has-new-look .ride-hair-long { opacity: 0; }
+.ride-car.has-new-look .ride-hair-short { opacity: 1; }
+
+.ride-control { position: absolute; z-index: 4; top: 22px; right: max(24px, calc((100% - 1280px) / 2)); display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 12px; background: #edf3e2; color: var(--ink); font: 650 15px/1 var(--body); cursor: pointer; }
+.ride-control:hover { background: var(--ink); color: #fff; }
+.ride-control-symbol { width: 11px; height: 12px; border: solid currentColor; border-width: 0 3px; }
+.ride-control[data-state='paused'] .ride-control-symbol { width: 0; height: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+
+@media (max-width: 1100px) { .ride-track { padding-left: 35px; } }
+@media (max-width: 1024px) { .ride { --header: 63px; } }
+@media (max-width: 760px) {
+  .ride { scroll-margin-top: -19px; }
+  .ride-track { gap: 26px; padding: 0 20px; }
+  .ride-text h2 { font-size: clamp(40px, 11.6vw, 64px); }
+  .ride-text p { font-size: 16px; }
+  .ride-car { left: 16px; width: 140px; }
+  .ride-control { top: auto; right: auto; bottom: 14px; left: 166px; min-height: 44px; padding: 0 12px; font-size: 13px; }
+}

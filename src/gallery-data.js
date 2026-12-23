@@ -12,22 +12,6 @@ export const looks = [
     illustrative: false,
   },
   {
-    src: '/galeria/salon-sillas-infantiles.webp',
-    title: 'Un lugar para disfrutar su corte',
-    alt: 'Interior de Jian con sillas infantiles en forma de autos, zona de espera y piso de números de colores',
-    category: 'salon',
-    position: 'center 72%',
-    illustrative: false,
-  },
-  {
-    src: '/galeria/salon-estaciones-de-corte.webp',
-    title: 'Conoce nuestro salón',
-    alt: 'Estaciones de corte con espejos verdes, sillones blancos y vitrina de productos en Jian',
-    category: 'salon',
-    position: 'center 65%',
-    illustrative: false,
-  },
-  {
     src: '/galeria/servicio_listo1.webp',
     title: 'Una visita para recordar',
     alt: 'El estilista posa con una familia y su peque después de la visita a Jian',
@@ -36,11 +20,27 @@ export const looks = [
     illustrative: false,
   },
   {
+    src: '/galeria/salon-sillas-infantiles.webp',
+    title: 'Un lugar para disfrutar su corte',
+    alt: 'Interior de Jian con sillas infantiles en forma de autos, zona de espera y piso de números de colores',
+    category: 'salon',
+    position: 'center 72%',
+    illustrative: false,
+  },
+  {
     src: '/galeria/servicio_listo2.webp',
     title: 'En buena compañía',
     alt: 'Una persona adulta sostiene a un peque mientras el estilista le corta el cabello',
     category: 'momentos',
     position: 'center 50%',
+    illustrative: false,
+  },
+  {
+    src: '/galeria/salon-estaciones-de-corte.webp',
+    title: 'Conoce nuestro salón',
+    alt: 'Estaciones de corte con espejos verdes, sillones blancos y vitrina de productos en Jian',
+    category: 'salon',
+    position: 'center 65%',
     illustrative: false,
   },
   {
@@ -66,27 +66,6 @@ export const looks = [
     category: 'salon',
     position: 'center 55%',
     illustrative: false,
-  },
-];
-
-// Añade archivos MP4 a public/videos/ y sus portadas a public/galeria/.
-// No hay videos de ejemplo para no presentar contenido ficticio del salón.
-// Ejemplo de una entrada:
-// {
-//   src: '/videos/nuevo-look.mp4',
-//   poster: '/galeria/portada-nuevo-look.webp',
-//   title: 'Un nuevo look, paso a paso',
-//   description: 'Así fue este cambio de estilo en Jian.',
-//   captions: '/videos/nuevo-look-es.vtt', // Subtítulos si hay voz.
-// }
-export const videos = [
-  {
-    src: '/videos/video_principal.mp4',
-    poster: '/galeria/salon-sillas-infantiles.webp',
-    title: 'Un recorrido por Jian',
-    description: 'Nuestro peluquero te presenta el espacio donde recibimos a los peques y sus familias.',
-    featured: true,
-    aspectRatio: '9 / 16',
   },
 ];
 
