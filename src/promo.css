@@ -1,0 +1,18 @@
+/* Anuncio de cumpleaños: en una esquina, sin tapar la página. Cuándo aparece: promo.js. */
+.promo { position: fixed; z-index: 29; left: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 104px 1fr; gap: 6px 16px; align-items: center; box-sizing: border-box; width: 370px; padding: 22px; border-radius: 26px; background: #2f5210; color: #fff; box-shadow: 0 0 0 5px #fff, 0 24px 50px -12px #0007; }
+.promo[hidden] { display: none; }
+.promo svg { display: block; grid-row: span 2; width: 104px; height: auto; margin: 0; overflow: visible; }
+.promo .pinata-hanging { cursor: auto; }
+.promo strong { align-self: end; padding-right: 34px; font: 700 25px/1.05 var(--heading); letter-spacing: -.025em; }
+.promo span { align-self: start; font-size: 16px; line-height: 1.4; }
+.promo .button { grid-column: 1 / -1; min-height: 52px; margin-top: 10px; border-radius: 12px; font-size: 16px; }
+.promo-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: 400 30px/1 var(--body); cursor: pointer; }
+.promo-close:hover { background: #ffffff24; }
+.promo :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  /* Deja libre el botón de WhatsApp. */
+  .promo { left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); grid-template-columns: 84px 1fr; width: auto; padding: 18px; }
+  .promo svg { width: 84px; }
+}
+@media (max-height: 420px) { .promo { display: none; } }
+@media print { .promo { display: none; } }
