@@ -1,0 +1,68 @@
+/* «Fachada»: el salón dibujado y, como pie de página, la calle. De noche se encienden las luces. */
+.store, .street { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; overflow: clip; }
+.store { padding: clamp(56px, 6vw, 88px) var(--side) 0; background: #dcedbd; color: var(--ink); }
+.store.is-night { background: #2f5210; color: #fff; }
+.store-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(34px, 5vw, 80px); align-items: end; }
+.store-copy { display: grid; gap: 24px; justify-items: start; align-self: center; padding-bottom: 70px; }
+.store h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(42px, 5.2vw, 82px); letter-spacing: -.036em; line-height: 1; }
+.store h2 span { display: block; }
+.store p { margin: 0; font-size: 18px; line-height: 1.55; }
+.store-details { display: grid; gap: 12px; font-size: 18px; font-style: normal; line-height: 1.4; }
+.store-details a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.store-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.store .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
+.store.is-night .button-dark { background: var(--green); color: var(--ink); }
+.store-knock { border: 2px solid currentColor; background: none; color: inherit; }
+.store :is(a, button):focus-visible, .street a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.store::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--warm-gray); }
+.store-art { display: block; width: 100%; height: auto; overflow: visible; }
+.store-art * { transform-box: fill-box; }
+.store-light { fill: #edf3e2; }
+.is-night .store-light { fill: #f7cf6b; }
+.store-night { opacity: 0; }
+.is-night .store-night { opacity: 1; }
+.is-night .store-sun { opacity: 0; }
+.store-door { cursor: pointer; }
+.store-leaf { transform-origin: 0 50%; transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); }
+.is-open .store-leaf { transform: scaleX(.16) skewY(-5deg); }
+.store-kid { opacity: 0; transform-origin: 50% 100%; transition: opacity 0s .4s; }
+.is-open .store-kid { opacity: 1; transition: none; }
+.store-hand { transform-origin: 0 100%; }
+.store-awning, .store-sign { transform-origin: 50% 0; }
+
+.street { padding: 158px var(--side) 34px; background: var(--ink); color: #fff; }
+.street-line { position: absolute; left: 0; right: 0; top: 98px; height: 8px; background: repeating-linear-gradient(90deg, #faf9f6 0 60px, #0000 60px 108px); }
+.street-car { position: absolute; left: 62%; top: 4px; width: 150px; }
+.street-car svg { display: block; overflow: visible; }
+.street-wheel { transform-box: fill-box; transform-origin: center; }
+.street-main { display: grid; grid-template-columns: minmax(0, 1.5fr) auto auto; gap: 36px clamp(40px, 6vw, 100px); align-items: start; }
+.street-motto { margin: 0; font: 700 clamp(36px, 4.6vw, 72px)/1 var(--heading); letter-spacing: -.036em; }
+.street-motto span { display: block; }
+.street-links { display: grid; gap: 2px; }
+.street-links a { display: flex; align-items: center; min-height: 44px; font-size: 17px; }
+.street-links a[hidden] { display: none; }
+.street a { color: inherit; }
+.street a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* El margen derecho deja libre el botón de WhatsApp. */
+.street-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 42px; padding-right: 90px; font-size: 15px; }
+.street-bottom img { display: block; width: 120px; height: auto; filter: brightness(0) invert(1); }
+.street-top { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 1100px) {
+  .store, .street { --side: 35px; }
+  .store-grid { grid-template-columns: minmax(0, 1fr); }
+  .store-copy { padding-bottom: 0; }
+  .store-art { max-width: 640px; margin-inline: auto; }
+  .street-main { grid-template-columns: 1fr 1fr; }
+  .street-motto { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .store, .street { --side: 20px; }
+  .store h2 { font-size: clamp(42px, 12.4vw, 70px); }
+  .store p, .store-details { font-size: 17px; }
+  .street { padding-top: 134px; }
+  .street-line { top: 82px; }
+  .street-car { width: 120px; }
+  .street-motto { font-size: clamp(35px, 10.4vw, 60px); }
+  .street-bottom { padding-right: 76px; padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .store-leaf { transition: none; } }
