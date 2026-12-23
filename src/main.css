@@ -1,0 +1,22 @@
+/* Se enlaza desde index.html para que la página nunca se pinte sin estilos. El orden importa. */
+@import './style.css';
+@import './hero.css';
+@import './joy-strip.css';
+@import './experience.css';
+@import './gallery.css';
+@import './ride.css';
+@import './tour.css';
+@import './moments.css';
+@import './shop.css';
+@import './bear.css';
+@import './reviews.css';
+@import './stylist.css';
+@import './presentation.css';
+@import './transformations.css';
+@import './pinata.css';
+@import './scroll-animations.css';
+@import './header.css';
+@import './whatsapp-widget.css';
+@import './doors.css';
+@import './store.css';
+@import './promo.css';
