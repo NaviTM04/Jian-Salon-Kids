@@ -1,0 +1,29 @@
+/* «Piñata»: al tercer golpe se rompe y descubre el vale. El descuento siempre está escrito en el texto. */
+.pinata { --side: max(56px, calc((100% - 1280px) / 2)); --space: clamp(56px, 6vw, 84px); position: relative; padding: var(--space) var(--side); overflow: clip; background: #2f5210; color: #fff; }
+.pinata-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.pinata-copy { display: grid; gap: 20px; justify-items: start; }
+.pinata h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.038em; line-height: 1; }
+.pinata p { max-width: 42ch; margin: 0; font-size: 18px; line-height: 1.55; }
+.pinata .pinata-offer { font: 700 clamp(23px, 2vw, 30px)/1.2 var(--heading); letter-spacing: -.02em; }
+.pinata .pinata-note { font-size: 15px; }
+.pinata-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pinata .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
+.pinata-hit { border: 2px solid #fff; background: none; color: #fff; }
+.pinata :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pinata-drawing { display: block; justify-self: center; width: min(100%, 540px, 72svh); height: auto; margin-top: calc(var(--space) * -1); overflow: visible; }
+.pinata-drawing text { font-family: var(--heading); font-weight: 800; }
+.pinata-drawing * { transform-box: fill-box; }
+.pinata-hanging { transform-origin: 50% 0; cursor: pointer; }
+.pinata-half { transform-origin: center; }
+.pinata-ticket { opacity: 0; transform-origin: center; }
+.is-broken .pinata-ticket { opacity: 1; }
+.is-broken .pinata-half { opacity: 0; }
+.pinata-paper { position: absolute; z-index: 5; left: 0; top: 0; width: 11px; height: 17px; border-radius: 3px; pointer-events: none; }
+@media (max-width: 1100px) { .pinata { --side: 35px; } }
+@media (max-width: 760px) {
+  .pinata { --side: 20px; }
+  .pinata-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .pinata h2 { font-size: clamp(42px, 12.5vw, 70px); }
+  .pinata p { font-size: 16px; }
+  .pinata-drawing { order: -1; width: min(74vw, 340px); }
+}
