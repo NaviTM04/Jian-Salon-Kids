@@ -3,14 +3,11 @@ export const socialProfiles = { facebook: 'https://www.facebook.com/JianSalon', 
 
 export function initSocialLinks() {
   const group = document.querySelector('.header-socials');
-  if (!group) return;
-  let count = 0;
-  group.querySelectorAll('[data-social]').forEach((link) => {
+  document.querySelectorAll('[data-social]').forEach((link) => {
     const url = socialProfiles[link.dataset.social];
     if (!url) return;
     link.href = url;
     link.hidden = false;
-    count += 1;
   });
-  group.hidden = count === 0;
+  if (group) group.hidden = !group.querySelector('[data-social]:not([hidden])');
 }
