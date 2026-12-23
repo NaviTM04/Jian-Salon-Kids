@@ -4,35 +4,35 @@ Landing page responsive para una peluquería infantil, creada con HTML, CSS y Ja
 
 ## Orden de la landing
 
-1. Portada con la propuesta del salón y reserva por WhatsApp.
+1. Portada «Recorte»: propuesta del salón, reserva por WhatsApp, dirección y horario.
 2. Franja verde y experiencia infantil.
 3. Galería de fotos y vistas previas de cortes en video.
-4. Presentación del peluquero.
+4. Presentación del estilista.
 5. Recorrido por el salón.
 6. Opiniones de familias y cómo compartir una experiencia.
 7. Productos y juguetes (categorías preparadas, sin artículos ficticios).
 8. Preguntas frecuentes.
-9. Dirección, horario y reserva.
+9. Dirección, horario y reserva, con la fachada y la calle como pie de página.
 
 Se retiró el bloque «Tan únicos como ellos» con sus tres tarjetas de servicios. El menú y el enlace «Conoce más» ya no apuntan a esa sección. Las preguntas frecuentes van justo antes del contacto, y se redujo el espacio duplicado entre galería y perfil.
 
 ## Animaciones al desplazarse
 
-Textos, fotos y tarjetas aparecen suavemente cuando entran en pantalla. Las tarjetas tienen una breve secuencia por columna. En móvil el movimiento es más corto y dura 500 ms; en escritorio, 620 ms. La primera entrada espera a que termine la bienvenida de 1,8 segundos.
+Textos, fotos y tarjetas aparecen suavemente cuando entran en pantalla. Las tarjetas tienen una breve secuencia por columna. En móvil el movimiento es más corto y dura 500 ms; en escritorio, 620 ms. La portada se prepara bajo la intro, justo antes de que empiece el corte.
 
 - Código: `src/scroll-animations.js`; estilos: `src/scroll-animations.css`.
 - Usa un solo `IntersectionObserver`, sin librerías adicionales ni eventos continuos de scroll. No modifica el desplazamiento nativo del teléfono ni el tamaño del contenido.
-- Cada elemento se anima una vez. Las fotos añadidas con «Ver más» y al cambiar de filtro también se registran.
-- No modifica los giros decorativos, el zoom solicitado de la portada ni los controles de video.
+- Cada elemento se anima una vez. Los productos que aparecen al cambiar de filtro también se registran.
+- No modifica los giros decorativos, la portada ni los controles de video.
 - Con movimiento reducido, sin soporte del navegador o al imprimir, el contenido se mantiene visible. Al enfocar un control con teclado se muestra inmediatamente.
 
 ## Mensaje del botón de WhatsApp
 
-El botón flotante muestra «¡Hola! 👋 ¿Agendamos el próximo look de tu peque?» un segundo después de terminar la bienvenida, con una entrada suave y dos pulsos breves. Funciona también en móvil, respeta el área segura del dispositivo y no abre WhatsApp automáticamente.
+«Pelito»: un segundo después de terminar la bienvenida, al botón le crece pelo negro de punta, pasa la tijera y queda con el corte corto; entonces aparece «¡Hola! ¿Agendamos el próximo look de tu peque?». El corte se repite al pasar el cursor o al llegar con el teclado. Funciona también en móvil, respeta el área segura del dispositivo y no abre WhatsApp automáticamente.
 
-El mensaje y el botón abren el mismo número de reservas. La cruz permite cerrar solo el mensaje, conservando el botón. El cierre se recuerda durante la sesión de esa pestaña con `sessionStorage` (sin datos personales). El mensaje se oculta mientras haya un modal abierto y no tiene animación con movimiento reducido.
+El mensaje y el botón abren el mismo número de reservas. La cruz permite cerrar solo el mensaje, conservando el botón. El cierre se recuerda durante la sesión de esa pestaña con `sessionStorage` (sin datos personales). El mensaje se oculta mientras haya un modal abierto y no tiene animación con movimiento reducido (se ve directamente el corte corto).
 
-Texto: `index.html`; comportamiento: `src/whatsapp-widget.js`; diseño: `src/whatsapp-widget.css`.
+Texto y dibujo: `index.html`; comportamiento: `src/whatsapp-widget.js`; diseño: `src/whatsapp-widget.css`.
 
 ## Desarrollo
 
@@ -70,8 +70,11 @@ El script genera WebP, comprueba que se puedan decodificar y después mueve los 
 - Contenido y enlace a Google Maps: `index.html`.
 - Colores, diseño y versión móvil: `src/style.css`.
 - Franja verde de mensajes: `src/joy-strip.css`. Los tres mensajes se acomodan en columnas y el texto se ajusta sin recortarse en celulares.
-- Cabecera y menú móvil: `src/header.css` y `src/header.js`. El menú se abre como panel modal con cierre por botón, Escape o fondo, y enlaces a las secciones.
-- Bienvenida inicial: `src/loader.css` y el bloque inicial de `index.html`. Dura 1800 ms (incluye una salida de 300 ms), utiliza el logo real y respeta movimiento reducido. No depende del tiempo de carga de fotos o videos; sin JavaScript no bloquea el contenido.
+- Cabecera «Tijera» y menú móvil: `src/header.css` y `src/header.js`. La tijera recorta la línea inferior hasta el apartado visible; en móvil indica cuánto se ha leído. «Más» abre un panel con los apartados que no caben en la barra. El menú móvil es un diálogo a pantalla completa que se cierra con «Cerrar» o Escape. Para añadir un apartado, pon su enlace en `.header-nav` o `.header-panel` y en `.mobile-nav`.
+- Experiencia «Repisa»: `src/experience.css` y `src/experience.js`. La foto va en un espejo de marco verde y cada valor es un juguete SVG en su repisa. Caen al llegar al apartado y se mueven al pasar el cursor; con movimiento reducido quedan quietos.
+- Antes y después «Giro»: `src/transformations.css` y `src/transformations.js`; fotos en `public/antes-despues/`. Las tres fotos van en una silla que gira con botones o arrastrando. El encuadre de cada una está ajustado en `.turn-face:nth-child(n) img`: si cambias una foto, revisa ahí su tamaño y posición. Con movimiento reducido cambia sin girar.
+- Portada «Recorte»: `src/hero.css` y `src/hero.js`. Si no hay intro, una tijera recorta el papel que cubre la foto; tras la intro solo baja por el borde. Con ratón, sigue al cursor. Sin JavaScript o con movimiento reducido, la foto se ve directamente.
+- Intro «Corte»: `src/loader.css` y el bloque inicial de `index.html`. Una tijera corta un flequillo verde y descubre la página en unos 2,7 s. Se muestra cada vez que se carga o recarga la página. Un toque, un clic o una tecla la adelantan. Espera al logo y a la página 1,5 s como máximo. Con movimiento reducido o sin JavaScript no aparece.
 - Número de WhatsApp: `src/whatsapp.js`. Mensajes de reservas: `src/main.js`; mensajes de consulta de productos: `src/shop.js` e `index.html`.
 - Logo de la cabecera y pie de página: `public/logo.webp`. Icono de la pestaña: `public/favicon.png`.
 - Foto principal del salón: `public/galeria/jian_salon.webp`.
@@ -79,43 +82,69 @@ El script genera WebP, comprueba que se puedan decodificar y después mueve los 
 
 Colores principales: `#79c624` y `#bbb4ac`.
 
-## Conoce al peluquero
+## Conoce al estilista
 
-El perfil `#peluquero` aparece después de «La experiencia» y antes del recorrido en video. Utiliza la foto proporcionada, optimizada como `public/galeria/maestro.webp`, tiene acceso al video y un mensaje específico de WhatsApp para conversar sobre la visita.
+El perfil `#estilista` aparece después de «La experiencia» y antes del recorrido en video. Utiliza la foto proporcionada, optimizada como `public/galeria/maestro.webp`, tiene acceso al video y un mensaje específico de WhatsApp para conversar sobre la visita.
 
-Contenido: `index.html`; diseño responsive: `src/stylist.css`. La biografía presenta a Edgar Alata, con experiencia laboral en Safari Kids y más de 15 años realizando cortes, según la información proporcionada por el negocio. Incluye mensajes de atención cercana y paciente.
+«Pregúntale» responde cuatro preguntas en un globo junto a la foto. Preguntas y respuestas: `index.html`, en el mismo orden; diseño: `src/stylist.css`; comportamiento: `src/stylist.js`. La biografía presenta a Edgar Alata, con experiencia laboral en Safari Kids y más de 15 años realizando cortes, según la información proporcionada por el negocio. Incluye mensajes de atención cercana y paciente.
 
 ## Opiniones de familias
 
-La sección `#opiniones` está entre el recorrido del salón y las preguntas frecuentes. Invita a compartir una experiencia por WhatsApp y enlaza a la ubicación de Google Maps. No muestra una nota media, número de reseñas, estrellas, autores ni comentarios inventados. La fotografía es del salón y no se presenta como el autor de un testimonio.
+La sección `#opiniones` está entre el recorrido del salón y las preguntas frecuentes. «Caritas» pregunta cómo salió el peque: la carita elegida se añade al mensaje de WhatsApp y se copia en grande junto a la foto. También enlaza a Google Maps. No muestra una nota media, número de reseñas, estrellas, autores ni comentarios inventados. La fotografía es del salón y no se presenta como el autor de un testimonio.
 
 - Datos y enlaces: `src/reviews-data.js`.
-- Tarjetas: `src/reviews.js`; diseño: `src/reviews.css`.
+- Caritas: `index.html` (dibujo y frase en `data-mood`). Comportamiento y tarjetas: `src/reviews.js`; diseño: `src/reviews.css`.
 - Para mostrar testimonios dentro de la landing, añade reseñas reales a `familyReviews`, con autor autorizado, texto original y fuente. Solo se publican entradas con `approved: true`.
 - `rating` es opcional: si no consta en el original, déjalo en `null`. No se calcula ni se simula una valoración de Google.
 - El enlace proporcionado se verificó y abre **Av. Los Quechuas 1338**, no una ficha comercial con reseñas. Se conserva en `locationUrl`. `profileUrl` y `writeReviewUrl` quedan en `null` hasta recibir los enlaces reales del negocio.
-- Al añadir `profileUrl`, el botón cambia a «Ver ficha y opiniones» y el texto explica cómo opinar en Google. Con `writeReviewUrl`, el segundo botón puede abrir el formulario verificado. Sin esos enlaces, el botón invita a compartir la experiencia por WhatsApp, sin publicarla automáticamente.
+- Con `profileUrl`, el enlace de Google cambia a «Ver ficha y opiniones»; con `writeReviewUrl`, a «Escribir reseña en Google». El botón principal siempre abre WhatsApp, sin publicar nada automáticamente.
 - No se sincroniza automáticamente con Google ni se reciben opiniones mediante un formulario local. No hay compras, incentivos ni selección basada en si la experiencia fue positiva.
 
 ## Productos y juguetes
 
-La sección **«Un poquito de Jian para llevar»** aparece antes de «Visítanos» y tiene dos categorías con consultas de WhatsApp: **Cuidado del cabello** y **Juguetes**. No incluye carrito, pagos en línea ni promesas de delivery o recojo sin confirmar.
+Hay dos catálogos con el mismo diseño: `#productos` (cabello, 6 artículos) y `#juguetes` (39 artículos). Cada artículo se consulta por WhatsApp. No incluyen carrito, pagos en línea ni promesas de delivery o recojo sin confirmar.
 
-Por ahora no se publican artículos individuales: faltan fotos, nombres, presentaciones, precios y edades recomendadas reales. Las ilustraciones de las categorías son decorativas y no representan inventario específico.
+Las fotos de juguetes tienen fondo blanco y se funden con el gris de la tarjeta mediante `mix-blend-mode`, en `src/shop.css`.
 
-Para completar el catálogo:
+Para añadir artículos:
 
 1. Coloca las fotos en `public/productos/`.
-2. Registra los artículos en `src/products-data.js`, siguiendo la estructura comentada.
+2. Registra los productos en `src/products-data.js` y los juguetes en `src/toys-data.js`, con la misma estructura que los actuales.
 3. Usa `category: 'cuidado'` o `category: 'juguetes'`. Los precios numéricos se muestran en soles; `price: null` muestra «Consultar precio».
 4. Solo indica una edad recomendada si figura en el fabricante. `available: null` no afirma disponibilidad; `false` muestra «Agotado» y permite consultar por reposición.
 5. Compila y vuelve a publicar la web.
 
-Al registrar el primer artículo, aparecen automáticamente las tarjetas y los filtros del catálogo. Se muestran ocho artículos al inicio y un botón para ver más. Cada producto abre WhatsApp con su nombre en el mensaje, sin enviar nada automáticamente. Diseño: `src/shop.css`; lógica: `src/shop.js`.
+Se muestran ocho artículos al inicio y un botón para ver más. Cada producto abre WhatsApp con su nombre en el mensaje, sin enviar nada automáticamente. Diseño: `src/shop.css`; lógica: `src/shop.js`.
 
 Las fotografías de stock anteriores se conservan como archivos, pero ya no se muestran en la web. Fuentes originales: [corte](https://www.pexels.com/photo/a-barber-holding-a-hair-clipper-trimming-a-boy-s-hair-7697401/), [experiencia](https://www.pexels.com/photo/boy-at-the-barbershop-7697359/) y [trenzas](https://www.pexels.com/photo/girls-with-braided-hair-19202072/).
 
 Dirección proporcionada: **Av. Los Quechuas 1338**, visible en contacto, tarjeta de ubicación y preguntas frecuentes. Los enlaces conservan la ubicación de Google Maps proporcionada. No se han añadido distrito, ciudad, precios, reseñas ni días de atención sin confirmar.
+
+## Aretes y consejos
+
+Una osita dibujada une `#aretes-bebe` y `#consejos-jian`. Al elegir un consejo, lo representa: habla, saca su patito o muestra un corazón. Textos y dibujo: `index.html` (los tres consejos corresponden, en orden, a `data-prop` 0, 1 y 2); diseño: `src/bear.css`; comportamiento: `src/bear.js`. Sus aretes son decorativos y no representan un modelo a la venta.
+
+## Cumpleaños y anuncio
+
+La piñata de `#cumpleanos` se rompe al tercer golpe y descubre el vale del 25 %; el descuento también está escrito en el texto. Diseño: `src/pinata.css`; comportamiento: `src/pinata.js`.
+
+El anuncio (`#promo` en `index.html`, `src/promo.css` y `src/promo.js`) aparece en una esquina tras 25 segundos con la página a la vista, como mucho una vez por visita. Espera si están abiertos la intro, el menú o una foto, o si se ve el apartado de cumpleaños. Al cerrarlo o consultarlo, descansa 3 días. Los tiempos se cambian en `DELAY_SECONDS` y `REST_DAYS`. Para retirarlo, elimina `initPromo()` de `src/main.js`.
+
+Si cambia el descuento, actualiza el apartado, el vale del dibujo, el anuncio y los dos mensajes de WhatsApp en `index.html`.
+
+## Preguntas frecuentes
+
+Cada pregunta de `#preguntas-frecuentes` es un bloque `.door` en `index.html`, con su dibujo, su `<h3>` y su respuesta. `src/doors.js` le pone la puerta delante y deja abierta solo una a la vez; sin JavaScript se leen todas las respuestas. Diseño: `src/doors.css`.
+
+Para añadir una, copia un bloque `.door` y cambia los textos y `--door` (color de la puerta). `data-move` indica qué parte del dibujo se mueve al abrir: `pop`, `sway`, `hour`, `minute` o `drop`. Mantén las respuestas breves, porque las puertas tienen altura fija.
+
+## Visítanos y pie de página
+
+La fachada de `#visitanos` es un dibujo SVG en `index.html`; el pie (`.street`) es la calle de delante. Diseño: `src/store.css`; comportamiento: `src/store.js`.
+
+- De 18:00 a 6:00, hora de Lima, se ve de noche con las luces encendidas (`NIGHT_STARTS` y `NIGHT_ENDS`). Se decide al cargar la página.
+- Si cambia el horario, actualiza los datos del apartado, el cartel de la puerta dentro del dibujo, la portada y las preguntas frecuentes.
+- Los enlaces de Facebook y TikTok salen de `src/social-links.js`, como los de la cabecera.
 
 ## Añadir fotos a la Galería de Looks
 
@@ -133,24 +162,37 @@ Dirección proporcionada: **Av. Los Quechuas 1338**, visible en contacto, tarjet
 },
 ```
 
-La galería permite filtrar, ampliar y recorrer las imágenes con botones o las flechas del teclado. Se muestran seis fotos inicialmente y aparece **Ver más fotos** cuando hay más. Escape cierra la foto ampliada.
+La galería «Paseo» muestra todas las fotos y videos como carteles junto a una pista. Al bajar la página, un peque avanza en su carrito y a mitad de camino estrena corte. Cada foto se amplía al tocarla y se recorre con botones o con las flechas del teclado; Escape la cierra.
 
-La galería contiene 11 fotos reales proporcionadas para el proyecto: cuatro cortes, tres momentos felices y cuatro vistas del salón. La foto `jian_salon.webp` se mantiene en la portada con el zoom solicitado. La sección de experiencia usa `corte4.webp`.
+- Los carteles siguen el orden de `looks`; se intercala un video después de la primera foto y luego cada dos.
+- Código: `src/ride.js`; diseño: `src/ride.css`; visor de fotos: `src/gallery.js`.
+- Cada foto o video nuevo alarga el recorrido. Conviene elegir las mejores en lugar de añadirlas todas.
+- Con movimiento reducido, o en pantallas muy bajas (móvil en horizontal), la página no se fija: los carteles se deslizan de lado.
+
+## Presentación paso a paso
+
+La sección `#presentacion` muestra `public/videos/presentacion-jian.mp4` con la portada `public/galeria/presentacion-portada.webp`. La lista de al lado avanza con el video y cada momento lo lleva a su segundo. Para cambiar un momento, edita su texto y `data-time` (en segundos, de menor a mayor) en `index.html`. Diseño: `src/presentation.css`; comportamiento: `src/presentation.js` y `src/stepped-video.js`, que comparte con el recorrido.
+
+## Momentos felices
+
+En `#momentos-felices`, «Al instante» dibuja una cámara que imprime tres fotos. El botón rojo, «Tomar otra foto» o tocar una de los lados la trae al centro. Fotos y textos: `index.html`; el diseño es para tres fotos. Estilos: `src/moments.css`; comportamiento: `src/moments.js`.
 
 ## Añadir videos
 
-El video principal `public/videos/video_principal.mp4` se muestra en **«Conócenos antes de tu primera visita»**, después de la sección de experiencia. Mantiene su formato vertical 9:16, con portada `local1.webp`, controles y sin reproducción automática.
+El recorrido `public/videos/video_principal.mp4` se muestra en **«Conócenos antes de tu primera visita»** (`#videos`), en formato vertical 9:16, con la portada `public/galeria/salon-sillas-infantiles.webp`. Al lado, «Rayuela» dibuja sus seis paradas: al tocar una casilla el video va a ese segundo, y unas zapatillas saltan de casilla en casilla mientras avanza.
+
+Para cambiar una parada, edita su texto y `data-time` (en segundos, de menor a mayor) en `index.html`. El dibujo está pensado para seis casillas; si cambias la cantidad, ajusta también `src/tour.css`. Comportamiento: `src/tour.js` y `src/stepped-video.js`.
 
 ### Looks en movimiento
 
-Los videos `video1.mp4` a `video3.mp4` se presentan bajo la galería como vistas previas automáticas, sin audio y en bucle. Se utilizan versiones derivadas de **10 segundos a 360 px**, en `public/videos/previews/`, para no descargar los originales de gran tamaño. Los originales se conservan y cada tarjeta incluye **Ver completo** (abre el archivo original en otra pestaña).
+Los videos `video1.mp4` a `video3.mp4` se presentan dentro de la galería como vistas previas automáticas, sin audio y en bucle. Se utilizan versiones derivadas de **10 segundos a 360 px**, en `public/videos/previews/`, para no descargar los originales de gran tamaño. Los originales se conservan y cada cartel incluye **Ver completo** (abre el archivo original en otra pestaña).
 
 `video4.mp4` (66 MB) se retiró del proyecto y del repositorio por su peso. El archivo permanece respaldado en `originales/videos/video4.mp4`, fuera de `public/` y de Git. Para volver a publicarlo, recomprímelo a un tamaño razonable antes de subirlo.
 
 - Configuración: arreglo `lookClips` en `src/gallery-data.js`.
-- Comportamiento: `src/clips.js`; diseño: `src/clips.css`.
+- Comportamiento: `src/clips.js`; diseño: `src/ride.css`.
 - Solo se cargan y reproducen al entrar en pantalla. Se pausan al salir, al ocultar la pestaña, al abrir un modal o al reproducir el recorrido principal.
-- Hay controles para pausar cada video o todos. Las preferencias de movimiento reducido y ahorro de datos desactivan el inicio automático hasta que el visitante lo solicite.
+- Un botón pausa o reproduce todos. Las preferencias de movimiento reducido y ahorro de datos desactivan el inicio automático hasta que el visitante lo solicite.
 - Si el navegador bloquea la reproducción automática, queda disponible el botón de reproducción.
 
 Para regenerar las vistas previas y las portadas, con FFmpeg instalado:
@@ -161,20 +203,7 @@ Para regenerar las vistas previas y las portadas, con FFmpeg instalado:
 
 El script sobrescribe únicamente los derivados de la carpeta `previews`, nunca los videos originales.
 
-1. Coloca los archivos MP4 en `public/videos/` y sus portadas en `public/galeria/`.
-2. Añade una entrada al arreglo `videos` en `src/gallery-data.js`:
-
-```js
-{
-  src: '/videos/nuevo-look.mp4',
-  poster: '/galeria/portada-nuevo-look.webp',
-  title: 'Un nuevo look, paso a paso',
-  description: 'Así fue este cambio de estilo en Jian.',
-  captions: '/videos/nuevo-look-es.vtt', // Opcional; añade subtítulos si hay voz.
-},
-```
-
-Los reproductores admiten controles nativos, pantalla completa y reproducción en celulares, sin reproducción automática. Solo se reproduce un video a la vez y se utiliza `preload="none"` para evitar descargar el video completo al abrir la landing. Para un video vertical, añade `aspectRatio: '9 / 16'`; `featured: true` destaca el video de presentación.
+Los videos con sonido tienen controles nativos, pantalla completa y nunca se reproducen solos. Solo suena uno a la vez y usan `preload="none"` para no descargarse al abrir la landing. Para reemplazar uno, coloca el MP4 en `public/videos/`, su portada en `public/galeria/` y cambia `src` y `poster` en `index.html`.
 
 **Importante:** esta versión no incluye un panel de subida. El contenido se gestiona desde estas carpetas y el archivo de configuración; después hay que volver a compilar/publicar. Usa fotos WebP de hasta 1600 px y videos MP4 H.264/AAC. Para videos largos o numerosos conviene usar un servicio de video externo antes de publicarlos.
 
