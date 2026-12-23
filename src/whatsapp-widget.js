@@ -1,4 +1,54 @@
 const DISMISSED_KEY = 'jian-whatsapp-message-dismissed';
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// La tijera entra por la izquierda, corta los mechones en orden y deja el corte corto.
+function createHaircut(widget, still) {
+  const scissors = widget.querySelector('.whatsapp-scissors');
+  const halves = [...scissors.querySelectorAll('[data-half]')];
+  const locks = [...widget.querySelectorAll('.whatsapp-lock')];
+  const START = -4;
+  const END = 66;
+  const CUT_MS = 1300;
+  let busy = false;
+
+  return async function haircut() {
+    if (busy || still() || !scissors.animate) return;
+    busy = true;
+    widget.classList.add('is-long');
+    const grown = locks.map((lock, index) => lock.animate([
+      { transform: 'scaleY(0)', opacity: 1 },
+      { transform: 'scaleY(1.16)', opacity: 1, offset: .7 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 620, delay: (index * 5 % 6) * 60, easing: 'ease-out', fill: 'both' }));
+    await wait(1250);
+
+    const at = (x, y = 0) => `translate(${x}px, ${y}px)`;
+    const snips = halves.map((half) => half.animate(
+      [{ transform: 'none' }, { transform: `rotate(${half.dataset.half}deg)` }],
+      { duration: 125, iterations: Infinity, direction: 'alternate' },
+    ));
+    scissors.animate([{ transform: at(-62), opacity: 0 }, { transform: at(START), opacity: 1 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
+    await wait(450);
+    scissors.animate([{ transform: at(START), opacity: 1 }, { transform: at(END), opacity: 1 }], { duration: CUT_MS, fill: 'forwards' });
+    const falls = locks.map((lock, index) => {
+      // La punta va 24 unidades por delante del eje de la tijera.
+      const delay = Math.max(0, (Number(lock.dataset.x) - 24 - START) / (END - START)) * CUT_MS;
+      const side = index % 2 ? 1 : -1;
+      return lock.animate([
+        { transform: 'none', opacity: 1 },
+        { transform: `translate(${side * 7}px, -13px) rotate(${side * 24}deg)`, opacity: 1, offset: .3, easing: 'ease-in' },
+        { transform: `translate(${side * 24 - 14}px, 62px) rotate(${side * 130}deg)`, opacity: 0 },
+      ], { duration: 780, delay, easing: 'ease-out', fill: 'forwards' });
+    });
+    await wait(CUT_MS);
+    scissors.animate([{ transform: at(END), opacity: 1 }, { transform: at(END + 6, -26), opacity: 0 }], { duration: 320, fill: 'forwards' });
+    await wait(560);
+    widget.classList.remove('is-long');
+    // Sin animaciones pendientes, el dibujo vuelve a su estado normal: pelo corto.
+    [...grown, ...falls, ...snips, ...scissors.getAnimations()].forEach((animation) => animation.cancel());
+    busy = false;
+  };
+}
 
 export function initWhatsAppWidget() {
   const widget = document.querySelector('.whatsapp-widget');
@@ -6,18 +56,19 @@ export function initWhatsAppWidget() {
   const button = widget.querySelector('.floating-whatsapp');
   const close = widget.querySelector('.whatsapp-message-close');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const haircut = createHaircut(widget, () => preference.matches);
   let dismissed = false;
-  let shown = false;
+  let started = false;
   let timer;
   try { dismissed = sessionStorage.getItem(DISMISSED_KEY) === '1'; } catch { /* Storage may be disabled. */ }
 
-  function show() {
+  async function start() {
     timer = undefined;
-    if (dismissed || shown || widget.classList.contains('is-covered') || document.visibilityState !== 'visible') return;
-    shown = true;
+    started = true;
+    await haircut();
+    if (dismissed) return;
     message.hidden = false;
     button.setAttribute('aria-describedby', 'whatsapp-message-text');
-    if (!preference.matches) widget.classList.add('is-welcoming');
   }
 
   function update() {
@@ -28,26 +79,19 @@ export function initWhatsAppWidget() {
       timer = undefined;
       return;
     }
-    // Let the welcome screen and first content animations finish first.
-    if (!shown && !dismissed && !timer) timer = setTimeout(show, 1000);
+    // Primero terminan la bienvenida y las animaciones de la portada.
+    if (!started && !timer) timer = setTimeout(start, 1000);
   }
 
+  button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && started) haircut(); });
+  button.addEventListener('focus', () => { if (started && button.matches(':focus-visible')) haircut(); });
   close.addEventListener('click', () => {
     const restoreFocus = message.contains(document.activeElement);
     dismissed = true;
     message.hidden = true;
-    widget.classList.remove('is-welcoming');
     button.removeAttribute('aria-describedby');
-    clearTimeout(timer);
-    timer = undefined;
     try { sessionStorage.setItem(DISMISSED_KEY, '1'); } catch { /* Still closes without storage. */ }
     if (restoreFocus) button.focus({ preventScroll: true });
-  });
-  widget.addEventListener('animationend', (event) => {
-    if (event.animationName === 'whatsapp-ring') widget.classList.remove('is-welcoming');
-  });
-  preference.addEventListener('change', () => {
-    if (preference.matches) widget.classList.remove('is-welcoming');
   });
   new MutationObserver(update).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'], childList: true });
   document.addEventListener('visibilitychange', update);
