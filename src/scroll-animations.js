@@ -1,22 +1,25 @@
 // A single viewport observer, no scroll handlers, and no scroll interception.
 const rules = [
-  { selector: '.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > p, .hero-actions, .hero-note', stagger: 55, cycle: 5 },
-  { selector: '.hero-visual', variant: 'photo', delay: 100 },
+  { selector: '.hero-copy > h1, .hero-copy > p, .hero-actions', stagger: 55, cycle: 4 },
   { selector: '.joy-message', stagger: 65, cycle: 3 },
-  { selector: '.experience-visual, .stylist-visual, .reviews-photo, .map-card', variant: 'photo' },
-  { selector: '.experience-copy > .eyebrow, .experience-copy > h2, .experience-copy > p, .experience-item, .experience-copy > .text-link', stagger: 45, cycle: 3 },
-  { selector: '.section-heading, .gallery-toolbar, .clips-heading-row, .shop-toolbar' },
-  { selector: '.look-card, .clip-card, .family-review-card, .transformation-card, .jian-moments-grid > figure', variant: 'photo', stagger: 65, grid: true },
+  { selector: '.map-card', variant: 'photo' },
+  { selector: '.experience-copy > h2, .experience-copy > p, .experience-copy > .text-link', stagger: 45, cycle: 3 },
+  { selector: '.section-heading, .shop-toolbar' },
+  { selector: '.family-review-card', variant: 'photo', stagger: 65, grid: true },
   { selector: '.product-card', variant: 'product', stagger: 110, grid: true },
-  { selector: '.gallery-more-wrap, .clips-hint, .transformation-footer', variant: 'fade' },
-  { selector: '.stylist-copy > .eyebrow, .stylist-copy > h2, .stylist-copy > p, .stylist-bio, .stylist-value, .stylist-actions', stagger: 45, cycle: 3 },
-  { selector: '.tour .video-heading-row > div:first-child, .tour .video-heading-row > p, .tour-highlights > div, .tour-actions, .tour-photo-note', stagger: 45, cycle: 3 },
-  { selector: '.tour-stage', variant: 'photo' },
-  { selector: '.reviews-invitation, .reviews-share, .shop-note, .jian-extra-card, .jian-presentation-copy, .jian-presentation-player, .jian-birthday-inner' },
+  { selector: '.steps-intro > *', stagger: 45, cycle: 4 },
+  { selector: '.steps-list > li', stagger: 30, cycle: 7 },
+  { selector: '.ask h2, .ask-questions, .ask-actions', stagger: 45, cycle: 3 },
+  { selector: '.bear-copy > h2, .bear-copy > p', stagger: 45, cycle: 2 },
+  { selector: '.pinata-copy > *', stagger: 45, cycle: 5 },
+  { selector: '.mood h2, .mood-copy > p', stagger: 45, cycle: 3 },
+  { selector: '.snap-copy > *', stagger: 45, cycle: 3 },
+  { selector: '.hop h2, .hop-copy > p, .hop-actions', stagger: 45, cycle: 3 },
+  { selector: '.shop-note' },
   { selector: '.shop-category', stagger: 75, grid: true },
-  { selector: '.faq > div:first-child, .visit-copy' },
-  { selector: '.faq-list > details', stagger: 50, cycle: 4 },
-  { selector: '.footer-main, .footer-bottom', variant: 'fade' },
+  { selector: '.store-copy > *', stagger: 45, cycle: 5 },
+  { selector: '.doors-head > *', stagger: 45, cycle: 2 },
+  { selector: '.street-main, .street-bottom', variant: 'fade' },
 ];
 
 export function initScrollAnimations() {
@@ -120,7 +123,7 @@ export function initScrollAnimations() {
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
       scan(document);
       changes = new MutationObserver((mutations) => {
-        // Newly filtered photos, expanded cards, and approved reviews animate too.
+        // Newly filtered products, expanded cards, and approved reviews animate too.
         [...active].forEach((element) => { if (!element.isConnected) finish(element); });
         mutations.forEach((mutation) => {
           if (mutation.type === 'attributes') {
