@@ -102,7 +102,7 @@ La sección `#opiniones` está entre el recorrido del salón y las preguntas fre
 
 ## Productos y juguetes
 
-Hay dos catálogos con el mismo diseño: `#productos` (cabello, 6 artículos) y `#juguetes` (39 artículos). Cada artículo se consulta por WhatsApp. No incluyen carrito, pagos en línea ni promesas de delivery o recojo sin confirmar.
+Hay dos catálogos con el mismo diseño: `#productos` (cabello, 6 artículos) y `#juguetes` (26 artículos). Cada artículo se consulta por WhatsApp. No incluyen carrito, pagos en línea ni promesas de delivery o recojo sin confirmar.
 
 Las fotos de juguetes tienen fondo blanco y se funden con el gris de la tarjeta mediante `mix-blend-mode`, en `src/shop.css`.
 
