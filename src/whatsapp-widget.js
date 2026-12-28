@@ -1,4 +1,7 @@
+// El mensaje sale una vez por visita y se va solo: al bajar la página o pasado este tiempo.
 const DISMISSED_KEY = 'jian-whatsapp-message-dismissed';
+const MESSAGE_SECONDS = 9;
+const SCROLL_LIMIT = 160;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // La tijera entra por la izquierda, corta los mechones en orden y deja el corte corto.
@@ -60,15 +63,36 @@ export function initWhatsAppWidget() {
   let dismissed = false;
   let started = false;
   let timer;
+  let leaving;
   try { dismissed = sessionStorage.getItem(DISMISSED_KEY) === '1'; } catch { /* Storage may be disabled. */ }
 
   async function start() {
     timer = undefined;
     started = true;
     await haircut();
-    if (dismissed) return;
+    // Si ya están leyendo la página, no se interrumpe.
+    if (dismissed || window.scrollY > SCROLL_LIMIT) return;
     message.hidden = false;
     button.setAttribute('aria-describedby', 'whatsapp-message-text');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    leaveSoon();
+  }
+
+  function dismiss() {
+    clearTimeout(leaving);
+    window.removeEventListener('scroll', onScroll);
+    dismissed = true;
+    message.hidden = true;
+    button.removeAttribute('aria-describedby');
+    try { sessionStorage.setItem(DISMISSED_KEY, '1'); } catch { /* Se cierra igual. */ }
+  }
+  function onScroll() { if (window.scrollY > SCROLL_LIMIT) dismiss(); }
+  // No se va mientras lo señalan o tiene el foco del teclado.
+  function leaveSoon() {
+    leaving = setTimeout(() => {
+      if (message.matches(':hover, :focus-within')) leaveSoon();
+      else dismiss();
+    }, MESSAGE_SECONDS * 1000);
   }
 
   function update() {
@@ -87,10 +111,7 @@ export function initWhatsAppWidget() {
   button.addEventListener('focus', () => { if (started && button.matches(':focus-visible')) haircut(); });
   close.addEventListener('click', () => {
     const restoreFocus = message.contains(document.activeElement);
-    dismissed = true;
-    message.hidden = true;
-    button.removeAttribute('aria-describedby');
-    try { sessionStorage.setItem(DISMISSED_KEY, '1'); } catch { /* Still closes without storage. */ }
+    dismiss();
     if (restoreFocus) button.focus({ preventScroll: true });
   });
   new MutationObserver(update).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'], childList: true });
