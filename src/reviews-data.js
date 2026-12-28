@@ -1,6 +1,5 @@
 export const reviewSettings = {
-  locationUrl: 'https://maps.app.goo.gl/S9sknLK7RaPZSHfx6',
-  // El enlace anterior abre una dirección, no la ficha comercial con reseñas.
+  // Sin la ficha comercial del salón no se muestra ningún enlace a Google.
   profileUrl: null,
   // Añadir solo si el negocio proporciona un enlace directo verificado.
   // Mientras tanto, las familias pueden compartir su experiencia por WhatsApp.

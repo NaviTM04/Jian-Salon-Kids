@@ -2,7 +2,7 @@
 .mood { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: #edf3e2; color: var(--ink); }
 .mood-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
 .mood-copy { display: grid; gap: 22px; justify-items: start; }
-.mood h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(40px, 4.7vw, 76px); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
+.mood h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
 .mood-copy > p { max-width: 52ch; margin: 0; font-size: 17px; line-height: 1.6; }
 .mood-copy > .mood-note { font-size: 15px; color: #565a4e; }
 .mood-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 600px; min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -17,9 +17,8 @@
 .mood-actions .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
 .mood-actions .text-link { min-height: 44px; font-size: 16px; }
 .mood :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.mood-side { position: relative; justify-self: center; width: min(100%, calc((100svh - 200px) * .75), 500px); min-width: 0; }
-.mood-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 34px; }
-.mood-big { position: absolute; left: -17%; bottom: -5%; width: 47%; filter: drop-shadow(0 12px 14px #282b2440); }
+.mood-side { justify-self: center; width: min(100%, 460px, 58svh); min-width: 0; }
+.mood-big { filter: drop-shadow(0 18px 20px #282b2433); }
 
 /* Testimonios reales: solo se muestran cuando hay alguno autorizado en reviews-data.js. */
 .mood [hidden] { display: none !important; }
@@ -39,9 +38,8 @@
 @media (max-width: 860px) { .mood-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
   .mood { --side: 20px; }
-  .mood h2 { font-size: clamp(38px, 10.8vw, 60px); }
   .mood-copy > p { font-size: 16px; }
   .mood-faces { grid-template-columns: 1fr 1fr; }
-  .mood-side { width: 78vw; margin-left: 12vw; }
+  .mood-side { width: 62vw; }
 }
 @media (prefers-reduced-motion: reduce) { .mood-faces svg { transition: none; } }

@@ -1,7 +1,7 @@
 import { familyReviews, reviewSettings } from './reviews-data.js';
 import { getWhatsAppUrl } from './whatsapp.js';
 
-export function getApprovedReviews(reviews) {
+function getApprovedReviews(reviews) {
   return reviews.filter((review) => review && review.approved === true
     && typeof review.author === 'string' && review.author.trim()
     && typeof review.text === 'string' && review.text.trim());
@@ -78,12 +78,12 @@ export function initReviews(items = familyReviews) {
   if (!section) return;
   initFaces(section);
 
-  // El segundo enlace lleva a Google: a escribir la reseña, a la ficha o, si no hay, a la ubicación.
+  // El segundo enlace solo aparece con la ficha de Google: a escribir la reseña o a leerlas.
   const profile = section.querySelector('[data-review-profile]');
   const writeUrl = safeUrl(reviewSettings.writeReviewUrl);
   const profileUrl = safeUrl(reviewSettings.profileUrl);
-  const locationUrl = safeUrl(reviewSettings.locationUrl);
-  if (writeUrl || profileUrl || locationUrl) profile.href = writeUrl || profileUrl || locationUrl;
+  profile.hidden = !(writeUrl || profileUrl);
+  if (!profile.hidden) profile.href = writeUrl || profileUrl;
   if (writeUrl) profile.textContent = 'Escribir reseña en Google';
   else if (profileUrl) profile.textContent = 'Ver ficha y opiniones';
 
