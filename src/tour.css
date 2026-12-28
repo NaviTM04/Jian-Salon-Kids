@@ -2,7 +2,7 @@
 .hop { --side: max(56px, calc((100% - 1280px) / 2)); padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: #ecd5ab; color: var(--ink); }
 .hop-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px clamp(36px, 5vw, 84px); align-items: center; }
 .hop-copy { display: grid; gap: 18px; }
-.hop h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(40px, 4.7vw, 76px); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
+.hop h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
 .hop-copy > p { max-width: 50ch; margin: 0; font-size: 17px; line-height: 1.6; }
 
 .hop-board { position: relative; display: grid; grid-template-columns: repeat(4, 1fr) 1.15fr; grid-template-rows: repeat(2, clamp(86px, 12.4svh, 124px)); margin: 2px 0; }
@@ -25,7 +25,7 @@
 .hop-actions .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
 .hop-actions .text-link { font-size: 16px; }
 
-.hop-player { position: relative; width: clamp(250px, min(28vw, calc((100svh - 235px) * .5625)), 390px); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 9px #faf9f6, 0 26px 40px -18px #282b2477; }
+.hop-player { position: relative; width: clamp(250px, min(28vw, calc((100svh - 235px) * .5625)), 390px); aspect-ratio: 9 / 16; border-radius: 32px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 10px var(--green), 0 30px 40px -20px #282b2466; }
 .hop-player video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hop-player video:fullscreen { object-fit: contain; }
 .hop-play { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 24px 0 9px; border: 0; border-radius: 40px; background: #faf9f6; color: var(--ink); font: 700 17px/1 var(--body); white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px #282b2466; transition: scale .2s; }
@@ -43,7 +43,6 @@
 }
 @media (max-width: 760px) {
   .hop { --side: 20px; }
-  .hop h2 { font-size: clamp(38px, 10.6vw, 60px); }
   .hop-copy > p { font-size: 16px; }
   .hop-player { width: min(74vw, 330px); }
   .hop-board { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 96px) 120px; justify-self: center; width: min(100%, 320px); }

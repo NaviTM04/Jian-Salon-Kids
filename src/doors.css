@@ -1,7 +1,7 @@
 /* «Puertitas»: cada pregunta es una puerta y la respuesta está detrás. Sin JavaScript se ven las respuestas. */
 .doors { --side: max(56px, calc((100% - 1280px) / 2)); padding: clamp(56px, 6vw, 84px) var(--side); overflow: clip; background: #edf3e2; }
 .doors-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 50px; }
-.doors h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(40px, 4.7vw, 76px); letter-spacing: -.034em; line-height: 1.02; }
+.doors h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; }
 .doors h2 span { display: block; }
 .doors p { margin: 0; font-size: 17px; line-height: 1.55; }
 .doors-contact { display: grid; gap: 12px; justify-items: start; }
@@ -34,7 +34,6 @@
 }
 @media (max-width: 760px) {
   .doors { --side: 20px; }
-  .doors h2 { font-size: clamp(36px, 10vw, 60px); }
   .doors p { font-size: 16px; }
   .doors-row { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 30px; }
   .door { height: 270px; }

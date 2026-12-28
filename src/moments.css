@@ -1,8 +1,8 @@
 /* «Al instante»: una cámara imprime las fotos de las familias. --p es la medida base del dibujo. */
 .snap { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; isolation: isolate; padding: clamp(64px, 7vw, 100px) var(--side); overflow: clip; background: var(--green); color: var(--ink); }
-.snap-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.snap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
 .snap-copy { display: grid; gap: 24px; justify-items: start; }
-.snap h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(36px, 3.95vw, 62px); letter-spacing: -.034em; line-height: 1.02; }
+.snap h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; }
 .snap h2 span { display: block; }
 .snap-copy > p { max-width: 40ch; margin: 0; font-size: 17px; line-height: 1.6; }
 .snap-again { min-height: 56px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 700 16px/1 var(--body); cursor: pointer; }
@@ -35,7 +35,6 @@
 @media (max-width: 1100px) { .snap { --side: 35px; } }
 @media (max-width: 860px) {
   .snap-grid { grid-template-columns: minmax(0, 1fr); }
-  .snap h2 { font-size: clamp(38px, 10.8vw, 60px); }
 }
 @media (max-width: 760px) {
   .snap { --side: 20px; }

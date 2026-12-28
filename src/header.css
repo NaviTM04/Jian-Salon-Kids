@@ -43,8 +43,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .mobile-menu a { color: inherit; }
 .mobile-menu-top { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 20px; background: var(--green); }
 .mobile-menu-top img { display: block; width: 76px; height: auto; }
-.mobile-nav { flex: 1; min-height: 0; padding: 14px 20px; overflow-y: auto; overscroll-behavior: contain; }
-.mobile-nav a { display: flex; align-items: center; gap: 14px; min-height: 47px; font: 700 24px/1.15 var(--heading); letter-spacing: -.015em; }
+.mobile-nav { flex: 1; min-height: 0; padding: 8px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.mobile-nav a { display: flex; align-items: center; gap: 14px; min-height: 44px; font: 700 22px/1.15 var(--heading); letter-spacing: -.015em; }
 .mobile-nav .is-current { color: var(--green-dark); }
 .mobile-nav .is-current::after { content: ''; flex: 1; border-top: 4px dashed; }
 .mobile-menu-end { flex-shrink: 0; display: grid; gap: 12px; padding: 14px 20px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--line); }

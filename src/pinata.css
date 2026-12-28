@@ -2,7 +2,7 @@
 .pinata { --side: max(56px, calc((100% - 1280px) / 2)); --space: clamp(56px, 6vw, 84px); position: relative; padding: var(--space) var(--side); overflow: clip; background: #2f5210; color: #fff; }
 .pinata-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
 .pinata-copy { display: grid; gap: 20px; justify-items: start; }
-.pinata h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.038em; line-height: 1; }
+.pinata h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; }
 .pinata p { max-width: 42ch; margin: 0; font-size: 18px; line-height: 1.55; }
 .pinata .pinata-offer { font: 700 clamp(23px, 2vw, 30px)/1.2 var(--heading); letter-spacing: -.02em; }
 .pinata .pinata-note { font-size: 15px; }
@@ -23,7 +23,6 @@
 @media (max-width: 760px) {
   .pinata { --side: 20px; }
   .pinata-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .pinata h2 { font-size: clamp(42px, 12.5vw, 70px); }
   .pinata p { font-size: 16px; }
   .pinata-drawing { order: -1; width: min(74vw, 340px); }
 }
