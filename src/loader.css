@@ -19,12 +19,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 .page-loader::backdrop { background: transparent; }
+.intro-sheet, .intro-window { position: absolute; left: 0; will-change: transform; }
+.intro-sheet { transform-origin: 0 0; }
+.intro-window { overflow: hidden; }
+.intro-paper { background: #faf9f6; }
 .intro-lock {
   position: absolute;
+  top: 0;
+  height: 100%;
   background:
     linear-gradient(90deg, transparent 22%, #477a1430 22% 24%, transparent 24% 51%, #ffffff38 51% 53%, transparent 53% 78%, #477a1426 78% 80%, transparent 80%),
     var(--lock);
-  will-change: transform;
 }
 .intro-brand {
   position: absolute;
