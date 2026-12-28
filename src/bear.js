@@ -43,7 +43,6 @@ export function initBear() {
   }
 
   tips.forEach((tip, index) => tip.addEventListener('click', () => { touched = true; show(index); }));
-  section.querySelector('#aretes-bebe a').addEventListener('pointerenter', shine);
   section.addEventListener('pointermove', (event) => {
     if (reduced.matches) return;
     const box = eyes.getBoundingClientRect();
