@@ -1,15 +1,21 @@
 // «Fachada»: baja el toldo, se enciende de noche y un peque saluda al tocar la puerta.
+import { hourLabel, hours, limaTime, openStatus } from './hours.js';
+
 const NIGHT_STARTS = 18;
 const NIGHT_ENDS = 6;
 const swing = (...degrees) => degrees.map((value) => ({ transform: `rotate(${value}deg)` }));
 
-function isNightInLima() {
-  try {
-    const hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Lima', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
-    return hour >= NIGHT_STARTS || hour < NIGHT_ENDS;
-  } catch {
-    return false;
-  }
+// Luces, estado y cartel de la puerta según la hora de Lima.
+function showTime(section) {
+  let now;
+  try { now = limaTime(); } catch { return; }
+  section.classList.toggle('is-night', now.hour >= NIGHT_STARTS || now.hour < NIGHT_ENDS);
+  const status = document.getElementById('store-status');
+  const { open, text } = openStatus(now);
+  status.textContent = text;
+  status.classList.toggle('is-open-now', open);
+  status.hidden = false;
+  section.querySelector('.store-closes').textContent = `a ${hourLabel(hours[now.day].close)}`;
 }
 
 function onceVisible(element, threshold, action) {
@@ -38,7 +44,8 @@ export function initStore() {
   const label = button.textContent;
   let timer;
 
-  section.classList.toggle('is-night', isNightInLima());
+  showTime(section);
+  setInterval(() => showTime(section), 60_000);
 
   function close() {
     clearTimeout(timer);

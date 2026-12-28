@@ -2,20 +2,27 @@
 .store, .street { --side: max(56px, calc((100% - 1280px) / 2)); position: relative; overflow: clip; }
 .store { padding: clamp(56px, 6vw, 88px) var(--side) 0; background: #dcedbd; color: var(--ink); }
 .store.is-night { background: #2f5210; color: #fff; }
-.store-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(34px, 5vw, 80px); align-items: end; }
-.store-copy { display: grid; gap: 24px; justify-items: start; align-self: center; padding-bottom: 70px; }
-.store h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: clamp(42px, 5.2vw, 82px); letter-spacing: -.036em; line-height: 1; }
+.store-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(44px, 5vw, 72px) clamp(34px, 5vw, 80px); align-items: center; }
+.store-copy { display: grid; gap: 24px; justify-items: start; }
+.store-status { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 650; }
+.store-status[hidden] { display: none; }
+.store-status::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #e4483a; }
+.store-status.is-open-now::before { background: var(--green); }
+.store-map { height: clamp(380px, 36vw, 500px); overflow: hidden; border-radius: 32px; background: #edf3e2; box-shadow: 0 0 0 10px var(--green), 0 30px 40px -20px #282b2466; }
+.store-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.store-arrive { display: grid; gap: 14px; justify-items: start; }
+.store-arrive h3 { margin: 0; font: 700 clamp(30px, 3.3vw, 50px)/1.05 var(--heading); letter-spacing: -.03em; }
+.store h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; }
 .store h2 span { display: block; }
-.store p { margin: 0; font-size: 18px; line-height: 1.55; }
-.store-details { display: grid; gap: 12px; font-size: 18px; font-style: normal; line-height: 1.4; }
-.store-details a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.store-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.store p { margin: 0; font-size: 18px; line-height: 1.4; }
+.store-details { display: grid; gap: 8px; justify-items: start; font-size: 18px; font-style: normal; line-height: 1.4; }
+.store-details a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .store .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
 .store.is-night .button-dark { background: var(--green); color: var(--ink); }
 .store-knock { border: 2px solid currentColor; background: none; color: inherit; }
 .store :is(a, button):focus-visible, .street a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .store::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--warm-gray); }
-.store-art { display: block; width: 100%; height: auto; overflow: visible; }
+.store-art { display: block; width: 100%; max-width: 600px; margin-inline: auto; align-self: end; height: auto; overflow: visible; }
 .store-art * { transform-box: fill-box; }
 .store-light { fill: #edf3e2; }
 .is-night .store-light { fill: #f7cf6b; }
@@ -50,15 +57,14 @@
 @media (max-width: 1100px) {
   .store, .street { --side: 35px; }
   .store-grid { grid-template-columns: minmax(0, 1fr); }
-  .store-copy { padding-bottom: 0; }
-  .store-art { max-width: 640px; margin-inline: auto; }
   .street-main { grid-template-columns: 1fr 1fr; }
   .street-motto { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .store, .street { --side: 20px; }
-  .store h2 { font-size: clamp(42px, 12.4vw, 70px); }
   .store p, .store-details { font-size: 17px; }
+  /* Deja un margen a cada lado para poder bajar la página sin mover el mapa. */
+  .store-map { height: 340px; margin: 0 10px; border-radius: 26px; }
   .street { padding-top: 134px; }
   .street-line { top: 82px; }
   .street-car { width: 120px; }
