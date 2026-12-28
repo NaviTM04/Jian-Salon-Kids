@@ -4,35 +4,11 @@
 // publicado con autorización de sus padres o tutores.
 export const looks = [
   {
-    src: '/galeria/servicio_listo3.webp',
-    title: 'Sonrisas en familia',
-    alt: 'Una familia posa junto al estilista y un peque en la silla de juegos del salón',
-    category: 'momentos',
-    position: 'center 55%',
-    illustrative: false,
-  },
-  {
-    src: '/galeria/servicio_listo1.webp',
-    title: 'Una visita para recordar',
-    alt: 'El estilista posa con una familia y su peque después de la visita a Jian',
-    category: 'momentos',
-    position: 'center 50%',
-    illustrative: false,
-  },
-  {
     src: '/galeria/salon-sillas-infantiles.webp',
     title: 'Un lugar para disfrutar su corte',
     alt: 'Interior de Jian con sillas infantiles en forma de autos, zona de espera y piso de números de colores',
     category: 'salon',
     position: 'center 72%',
-    illustrative: false,
-  },
-  {
-    src: '/galeria/servicio_listo2.webp',
-    title: 'En buena compañía',
-    alt: 'Una persona adulta sostiene a un peque mientras el estilista le corta el cabello',
-    category: 'momentos',
-    position: 'center 50%',
     illustrative: false,
   },
   {

@@ -1,7 +1,33 @@
+import { openViewer } from './viewer.js';
+
 // Un video con paradas: cada botón (data-time, en segundos) lo lleva a su momento
 // y `onStep(index, time)` avisa por cuál va. Lo usan la presentación y el recorrido.
 export function initSteppedVideo({ video, play, steps, onStep }) {
   const times = steps.map((step) => Number(step.dataset.time));
+
+  // «Agrandar» usa el visor de la página: la pantalla completa del navegador no funciona en todas partes.
+  const enlarge = document.createElement('button');
+  enlarge.type = 'button';
+  enlarge.className = 'video-enlarge';
+  enlarge.textContent = 'Agrandar';
+  enlarge.setAttribute('aria-label', `Agrandar video: ${video.getAttribute('aria-label')}`);
+  enlarge.addEventListener('click', () => {
+    video.pause();
+    const item = { video: video.currentSrc || video.querySelector('source').src, poster: video.poster, title: video.getAttribute('aria-label'), time: video.currentTime };
+    openViewer([item], 0, enlarge, (time) => {
+      if (!time) return;
+      video.controls = true;
+      play.hidden = true;
+      if (video.readyState) video.currentTime = time;
+      else {
+        video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+        video.preload = 'metadata';
+        video.load();
+      }
+    });
+  });
+  video.controlsList?.add('nofullscreen');
+  video.after(enlarge);
 
   // Sin JavaScript quedan los controles del navegador; con él, primero se ve el botón.
   video.controls = false;

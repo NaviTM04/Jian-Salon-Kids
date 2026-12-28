@@ -1,27 +1,34 @@
 .look-dialog { width: min(1000px, calc(100% - 36px)); max-height: calc(100dvh - 36px); padding: 18px 20px; border: 1px solid #ffffff26; border-radius: 15px; background: #20251e; color: var(--paper); overscroll-behavior: contain; }
 .look-dialog::backdrop { background: #10160fee; }
-.look-dialog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 10px; font-size: 12px; color: #b9beb1; }
-.look-control { width: 39px; height: 39px; flex-shrink: 0; display: grid; place-items: center; background: #ffffff12; color: white; border: 1px solid #ffffff28; border-radius: 50%; cursor: pointer; }
+.look-dialog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 10px; font-size: 15px; color: #b9beb1; }
+.look-control { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; background: #ffffff12; color: white; border: 1px solid #ffffff28; border-radius: 50%; cursor: pointer; }
 .look-control:hover { background: #ffffff28; }
 .look-control:focus-visible { outline-color: var(--green); }
 .look-control svg { width: 20px; height: 20px; }
 .look-dialog-stage { display: flex; align-items: center; justify-content: center; position: relative; min-height: 150px; }
-.look-dialog-stage > img { display: block; width: 100%; max-height: calc(100dvh - 220px); min-height: 150px; object-fit: contain; border-radius: 7px; }
+.look-dialog-stage > :is(img, video) { display: block; width: 100%; max-height: calc(100dvh - 220px); min-height: 150px; object-fit: contain; border-radius: 7px; }
 .look-previous, .look-next { position: absolute; z-index: 1; background: #20251edb; }
 .look-previous { left: 10px; }
 .look-next { right: 10px; }
 .look-dialog-caption { padding-top: 17px; display: flex; flex-direction: column; gap: 7px; }
-.look-dialog-caption strong { font-family: var(--heading); font-size: 21px; font-weight: 500; }
-.look-dialog-caption > span { color: #b9beb1; font-size: 11px; line-height: 1.6; }.look-dialog [hidden] { display: none !important; }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .navigation { gap: 17px; }
-  .nav-link { font-size: 12px; }
-}
+.look-dialog-caption strong { font-family: var(--heading); font-size: 22px; font-weight: 700; }
+.look-dialog-caption > span { color: #b9beb1; font-size: 15px; line-height: 1.5; }
+.look-dialog-caption .button { align-self: flex-start; min-height: 50px; margin-top: 6px; border-radius: 12px; font-size: 16px; }
+
+.look-dialog [hidden] { display: none !important; }
 @media (max-width: 760px) {
   .look-dialog { width: calc(100% - 20px); padding: 12px; border-radius: 12px; }
-  .look-dialog-stage > img { max-height: calc(100dvh - 230px); }
+  .look-dialog-stage > :is(img, video) { max-height: calc(100dvh - 230px); }
   .look-dialog-caption strong { font-size: 19px; }
-  .look-dialog-caption > span { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {.look-dialog * { transition: none !important; }
 }
+/* Deja sitio al botón de consulta. */
+.look-dialog.is-product { width: min(680px, calc(100% - 20px)); }
+.look-dialog.is-product .look-dialog-stage > img { max-height: calc(100dvh - 290px); background: #fff; }
+/* Botón sobre los videos de «Así es un corte» y «Conoce el salón». */
+.video-enlarge { position: absolute; z-index: 1; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 15px 0 12px; border: 0; border-radius: 12px; background: #282b24e0; color: #fff; font: 650 15px/1 var(--body); cursor: pointer; }
+.video-enlarge::before { content: ''; width: 15px; height: 15px; background: linear-gradient(currentColor 0 0) 0 0 / 7px 2.5px, linear-gradient(currentColor 0 0) 0 0 / 2.5px 7px, linear-gradient(currentColor 0 0) 100% 100% / 7px 2.5px, linear-gradient(currentColor 0 0) 100% 100% / 2.5px 7px; background-repeat: no-repeat; }
+.video-enlarge:hover { background: var(--ink); }
+.hop .video-enlarge:focus-visible, .steps .video-enlarge:focus-visible { position: absolute; outline: 3px solid #fff; outline-offset: -5px; }
+.look-dialog .look-dialog-stage > video { max-height: calc(100dvh - 185px); }

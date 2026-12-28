@@ -11,8 +11,8 @@
 .ride-floor::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(39% - 3px); height: 6px; background: repeating-linear-gradient(90deg, var(--paper) 0 46px, transparent 46px 92px); }
 
 .ride-text { position: relative; flex: none; display: grid; gap: 20px; justify-items: start; align-self: flex-start; width: min(76vw, 590px); margin-top: clamp(30px, 9svh, 96px); }
-.ride-text :is(h2, h3) { margin: 0; font-family: var(--heading); font-weight: 700; letter-spacing: -.034em; line-height: 1; text-wrap: balance; }
-.ride-text h2 { font-size: clamp(42px, 5.2vw, 84px); }
+.ride-text :is(h2, h3) { margin: 0; font-family: var(--heading); font-weight: 700; letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
+.ride-text h2 { font-size: var(--title); }
 .ride-text h3 { font-size: clamp(32px, 3.6vw, 56px); }
 .ride-text p { margin: 0; color: #5d6055; font-size: 17px; line-height: 1.6; }
 .ride-text .button { min-height: 56px; padding: 14px 24px; border-radius: 12px; font-size: 16px; }
@@ -29,13 +29,13 @@
 .ride-photo { display: block; padding: 0; border: 0; border-radius: 11px; background: none; cursor: zoom-in; }
 .ride-media { display: block; height: min(43svh, 400px); aspect-ratio: 3 / 3.7; overflow: hidden; border-radius: 11px; background: #dfe5d3; }
 .ride-media :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ride-sign-video { --post: 26px !important; background: var(--ink); color: var(--paper); }
+.ride-sign-video { --post: 26px !important; }
 .ride-sign-video .ride-media { height: min(52svh, 490px); aspect-ratio: 9 / 15; }
 .ride-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; width: 0; min-width: 100%; padding: 11px 4px 1px; font-size: 15px; font-weight: 650; line-height: 1.25; }
 .ride-caption span { flex: 1 1 0; min-width: min-content; }
-.ride-caption a { flex: none; text-decoration: underline; text-underline-offset: 3px; }
+/* La zona táctil crece sin mover el texto. */
+.ride-caption button { flex: none; margin: -12px 0; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .ride-sign :focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
-.ride-sign-video :focus-visible { outline-color: var(--green); }
 
 .ride-car { position: absolute; z-index: 3; left: clamp(16px, 15vw, 300px); bottom: calc(var(--floor) * .3); width: clamp(150px, 15vw, 230px); pointer-events: none; }
 .ride-car svg { display: block; width: 100%; overflow: visible; }
@@ -54,8 +54,9 @@
 @media (max-width: 760px) {
   .ride { scroll-margin-top: -19px; }
   .ride-track { gap: 26px; padding: 0 20px; }
-  .ride-text h2 { font-size: clamp(40px, 11.6vw, 64px); }
   .ride-text p { font-size: 16px; }
   .ride-car { left: 16px; width: 140px; }
-  .ride-control { top: auto; right: auto; bottom: 14px; left: 166px; min-height: 44px; padding: 0 12px; font-size: 13px; }
+  .ride-control { top: auto; right: auto; bottom: 14px; left: 168px; width: 46px; min-height: 46px; justify-content: center; padding: 0; }
+  /* Solo el símbolo: con el texto pisaba el botón de WhatsApp. */
+  .ride-control span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
