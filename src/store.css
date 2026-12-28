@@ -48,6 +48,9 @@
 .street-links { display: grid; gap: 2px; }
 .street-links a { display: flex; align-items: center; min-height: 44px; font-size: 17px; }
 .street-links a[hidden] { display: none; }
+.street-socials { gap: 8px; }
+.street-socials a { gap: 12px; }
+.street-socials svg { flex: none; width: 36px; height: 36px; }
 .street a { color: inherit; }
 .street a:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* El margen derecho deja libre el botón de WhatsApp. */
