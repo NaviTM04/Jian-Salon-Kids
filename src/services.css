@@ -1,0 +1,26 @@
+/* Servicios: una lista para leer de un vistazo; cada fila consulta ese servicio por WhatsApp. */
+.services { --side: max(56px, calc((100% - 1280px) / 2)); padding: clamp(60px, 7vw, 104px) var(--side); background: var(--paper); }
+.services-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(34px, 6vw, 96px); align-items: start; }
+.services h2 { margin: 0; font-family: var(--heading); font-weight: 700; font-size: var(--title); letter-spacing: -.034em; line-height: 1.02; text-wrap: balance; }
+.services-copy p { max-width: 40ch; margin: 22px 0 0; color: #5d6055; font-size: 17px; line-height: 1.6; }
+.services-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.services-list li + li { border-top: 2px dashed #282b2433; }
+.services-list a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; min-height: 92px; padding: 14px 12px; border-radius: 18px; }
+.services-list svg { display: block; width: 58px; height: 58px; overflow: visible; transition: transform .35s cubic-bezier(.2, 1.5, .4, 1); }
+.services-list strong { display: block; font: 700 clamp(23px, 2vw, 29px)/1.12 var(--heading); letter-spacing: -.022em; }
+.services-list small { display: block; margin-top: 4px; color: #5d6055; font-size: 16px; line-height: 1.4; }
+.services-ask { font-size: 16px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.services-list a:focus-visible { outline: 3px solid var(--green-dark); outline-offset: -3px; }
+@media (hover: hover) {
+  .services-list a:hover { background: #edf3e2; }
+  .services-list a:hover svg { transform: rotate(-9deg) scale(1.07); }
+}
+@media (max-width: 1100px) { .services { --side: 35px; } }
+@media (max-width: 860px) { .services-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .services { --side: 20px; }
+  .services-copy p { font-size: 16px; }
+  .services-list a { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 14px; min-height: 80px; padding: 12px 4px; }
+  .services-list svg { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .services-list svg { transition: none; } }
